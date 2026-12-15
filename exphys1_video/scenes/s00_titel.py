@@ -6,7 +6,7 @@ from exphys1_video.theme import *
 def play(scene):
     title = sans("Kreisel, freie Achsen und Elastizität", 54, weight=BOLD)
     sub = sans("Lernvideo zur Vorlesung Experimentalphysik 1 vom 15. Dezember 2026", 30, MUTED)
-    who = sans("Experimentalphysik 1, TU Ilmenau, Wintersemester 2026/27", 26, MUTED)
+    who = sans("TU Ilmenau, Wintersemester 2026/27", 26, MUTED)
     block = VGroup(title, sub, who).arrange(DOWN, buff=0.35)
     scene.play(FadeIn(title, shift=UP * 0.3), run_time=1.2)
     scene.play(FadeIn(sub), FadeIn(who), run_time=1.0)
