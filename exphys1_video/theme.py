@@ -150,7 +150,8 @@ class Say:
         self.fixed = fixed
         self.box = None
 
-    def __call__(self, text, hold=None, extra=0.0):
+    def show(self, text):
+        """Blendet den Text ein und gibt zurück, wie lange er noch gelesen werden soll."""
         new = caption(text)
         if self.fixed:
             self.scene.add_fixed_in_frame_mobjects(new)
@@ -159,8 +160,12 @@ class Say:
             moves.append(FadeOut(self.box))
         self.scene.play(*moves, run_time=0.5)
         self.box = new
-        self.scene.wait((reading_time(text) if hold is None else hold) + extra)
-        return new
+        return max(0.0, reading_time(text) - 0.5)
+
+    def __call__(self, text, hold=None, extra=0.0):
+        remaining = self.show(text)
+        self.scene.wait((remaining + 0.5 if hold is None else hold) + extra)
+        return self.box
 
     def clear(self):
         if self.box is not None:
