@@ -74,7 +74,7 @@ Formatiert mit `black .` (Zeilenlänge 100, siehe `pyproject.toml`).
 
 # Lernvideo Experimentalphysik 1, 15.12.2026
 
-Kreisel, Stabilität freier Drehachsen, Kreisel unter Zwang, Erde als Kreisel und Elastizität, zur Vorlesung von Prof. Dr. Jörg Kröger (TU Ilmenau). Alles ist mit Manim gezeichnet und gerechnet: keine Originalbilder, kein Ton, keine Musik.
+Kreisel, Stabilität freier Drehachsen, Kreisel unter Zwang, Erde als Kreisel und Elastizität, zur Vorlesung Experimentalphysik 1 (TU Ilmenau). Alles ist mit Manim gezeichnet und gerechnet: keine Originalbilder, kein Ton, keine Musik.
 
 ## Rendern (ein Befehl)
 
