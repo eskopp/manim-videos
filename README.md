@@ -146,11 +146,11 @@ Prüfen ohne Rendern:
 
     ~/.local/share/pipx/venvs/manim/bin/python tools/check_versuche.py
 
-Alle Clips lokal rendern:
+Alle Clips lokal rendern (der Befehl erzeugt ausschließlich die Einzelclips):
 
     cd /data/git/manim-videos && ./render_versuche_151226.sh
 
 Ausgabe: output/2026-12-15-versuche/ (eine MP4-Datei je Versuch, 1080p60, ohne Ton).
-Der Befehl überprüft jede tatsächliche Videodauer (höchstens 120 Sekunden), Auflösung,
+Vor dem Rendern empfiehlt sich der obige Prüflauf. Der Befehl überprüft jede tatsächliche Videodauer (höchstens 120 Sekunden), Auflösung,
 Bildrate und fehlende Audiospur. Am Ende erscheint die gesamte Renderzeit. Manim-Caching
 bleibt aktiv. Die einzelnen Clips werden nicht zu einer Langfassung zusammengefügt.

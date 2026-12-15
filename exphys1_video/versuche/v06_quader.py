@@ -27,13 +27,13 @@ VERDICT = {
 
 
 def play(scene):
-    setup(scene, 66, -40)
+    setup(scene, 66, -40, zoom=0.82)
     say = Say(scene, fixed=True)
     head = heading("Der Quader mit drei Hauptachsen", "Video aus der Vorlesung, hier nachgerechnet")
     hud_in(scene, head)
     steps = Steps(scene, head, fixed=True)
     note = tag("Rekonstruktion aus den Eulerschen Gleichungen, kein Originalbild", C_NOTE, 20)
-    note.to_corner(UR, buff=0.4)
+    note.scale_to_fit_width(4.0).to_corner(UR, buff=0.4).shift(DOWN * 1.0)
     hud_in(scene, note)
 
     steps.go(0)
@@ -68,14 +68,14 @@ def play(scene):
         )
         scene.add(l_arrow, w_arrow)
         axes, curves, labels = graph_group(run)
-        axes.to_corner(DR, buff=0.5).shift(UP * 0.4)
+        axes.to_corner(DR, buff=0.5).shift(UP * 1.5)
         labels.next_to(axes, UP, buff=0.1)
         scene.add_fixed_in_frame_mobjects(axes, labels, *curves)
         scene.add(axes, labels, *curves)
         scene.begin_ambient_camera_rotation(rate=0.02)
         beat(scene, say, INTRO[name] + " Anfangs gibt es eine kleine Störung.", run.playback)
         steps.go(2)
-        beat(scene, say, VERDICT[name], run.playback)
+        beat(scene, say, VERDICT[name], run.playback, minimum=max(0.0, run.playback.duration - run.now()))
         scene.stop_ambient_camera_rotation()
         scene.remove(l_arrow, w_arrow, axes, labels, *curves)
         scene.remove_fixed_in_frame_mobjects(axes, labels, *curves)

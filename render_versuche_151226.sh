@@ -32,7 +32,9 @@ for scene in "${SCENES[@]}"; do
     rate=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$TMP")
     audio=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$TMP")
     duration=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$TMP")
-    [[ "$size" == 1920,1080 && "$rate" == 60/1 && -z "$audio" ]]
+    [[ "$size" == 1920,1080 && "$rate" == 60/1 && -z "$audio" ]] || {
+        echo "FEHLER: $scene: Auflösung=$size, Bildrate=$rate, Audiospur=$audio" >&2; exit 1;
+    }
     "$PYTHON" -c 'import sys; d=float(sys.argv[1]); sys.exit(0 if 0 < d <= 120 else 1)' "$duration" || {
         echo "FEHLER: $scene dauert $duration s (maximal 120 s)" >&2; exit 1;
     }
