@@ -32,9 +32,10 @@ def play(scene):
         scene,
         say,
         "Ein symmetrischer Kreisel steht mit der Spitze in einer Mulde. Sein Massenmittelpunkt liegt "
-        "ungefähr in der Spitze, die Schwerkraft hat also keinen Hebelarm: Er ist drehmomentfrei.",
+        "ungefähr in der Spitze, die Schwerkraft hat also keinen Hebelarm: Er ist näherungsweise drehmomentfrei.",
     )
 
+    beat(scene, say, "Im Hörsaal war die Spitze nicht perfekt austariert. Hier zeigen wir das ideale Modell.")
     steps.go(1)
     still = RigidRun(INERTIA, [0.0, 0.0, SPIN], 6.0)
     still.drive(rig)

@@ -61,7 +61,7 @@ def play(scene):
         scene,
         say,
         "Der Kreisel wird angedreht und angestoßen, er nutiert. Die momentane Drehachse ω durchstößt die "
-        "Scheibe in einem Punkt. Dieser Punkt ruht gerade.",
+        "Scheibe in einem Punkt. Bei ruhendem Lager ist seine momentane Bahngeschwindigkeit null.",
         clock,
         0.5,
     )
@@ -92,7 +92,7 @@ def play(scene):
         scene,
         say,
         "Warum? Ein Punkt im Abstand r_⊥ von der Drehachse hat die Bahngeschwindigkeit v = ω r_⊥. Nur "
-        "nahe der Achse steht die Scheibe fast still, dort sieht das Auge die einzelnen Farben.",
+        "nahe der Achse bewegen sich die Punkte im Raum langsam, dort sieht das Auge die einzelnen Farben.",
         clock,
         0.5,
     )

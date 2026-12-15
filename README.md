@@ -115,3 +115,42 @@ Die Tests prüfen die Physik (Erhaltungsgrößen, lineare Theorie, Kegelwinkel, 
 - Druckluftantrieb beim Versuch unter Zwang ist nicht belegt und wird als "nicht gesichert" gekennzeichnet. Der schwebende Kreisel und das Wackelholz werden nicht erklärt.
 - Eigene Modelle (Dissipation, Zwangskreisel-Gleichung, schematische σ-ε-Kurve, übertriebene Nutation) sind im Bild als Modell markiert.
 - Bekannte Tafelfehler (M ∥ L, kräftefreier kardanischer Kreisel, Nutationsperiode der Erde, Williams-Zahlen) sind korrigiert und als Korrektur benannt.
+
+
+## Kurze Experimentvideos (15.12.2026)
+
+Die acht stummen Einzelclips sind das bevorzugte Format; die Langfassung bleibt optional im Code.
+Die Aufteilung folgt den dokumentierten Versuchen und der im Hörsaal gezeigten Quaderaufnahme.
+Keine Originalmedien, keine KI-Stimme, keine Musik. Die Kurzszenen verwenden die deutsche Notation
+der Vorlesung. Modellwerte sind keine experimentellen Messwerte.
+
+| Clip | Inhalt |
+|---|---|
+| V01 | Kreisel auf der Spitze, Nutation |
+| V02 | Farbscheibe, momentane Drehachse |
+| V03 | Kardanische Aufhängung und Zusatzgewicht |
+| V04 | Fahrradrad in der Schlinge |
+| V05 | Kinderkreisel |
+| V06 | Quader, drei Hauptachsen (numerische Integration) |
+| V07 | Kreisel unter Zwang (Modell, genauer Versuchsausgang nicht gesichert) |
+| V08 | Keltisches Wackelholz (qualitative Rekonstruktion) |
+
+Der Magnetkreisel kam im Hörsaal nicht erfolgreich zustande und wird nicht als gelungenes
+Experiment nachgestellt. Erdpräzession, reine Kreiselkompass-Theorie und Elastizitätsmodelle
+gehören zur Langfassung, nicht zu den dokumentierten Experimentclips. Die qualitative
+Zusatz-Erklärung des Wackelholzes folgt Kondo und Nakanishi, Physical Review E 95, 062207 (2017),
+https://doi.org/10.1103/PhysRevE.95.062207 . Das Vorlesungstranskript belegt die Umkehr,
+nicht die genaue Geometrie oder Dynamik.
+
+Prüfen ohne Rendern:
+
+    ~/.local/share/pipx/venvs/manim/bin/python tools/check_versuche.py
+
+Alle Clips lokal rendern:
+
+    cd /data/git/manim-videos && ./render_versuche_151226.sh
+
+Ausgabe: output/2026-12-15-versuche/ (eine MP4-Datei je Versuch, 1080p60, ohne Ton).
+Der Befehl überprüft jede tatsächliche Videodauer (höchstens 120 Sekunden), Auflösung,
+Bildrate und fehlende Audiospur. Am Ende erscheint die gesamte Renderzeit. Manim-Caching
+bleibt aktiv. Die einzelnen Clips werden nicht zu einer Langfassung zusammengefügt.
