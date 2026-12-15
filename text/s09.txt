@@ -1,0 +1,2 @@
+Der Code besteht aus drei Bausteinen, die nur die Kommandozeile kennt: HybridCipher verschlüsselt einen Datenstrom, PemKeys liest und schreibt Schlüssel, FileProcessor macht aus einer Datei eine andere. Die Bausteine kennen sich nicht, jeder lässt sich allein testen.
+Ein Lauf: Schlüssel lesen, dann legt FileProcessor eine temporäre Datei an, HybridCipher schreibt Stück für Stück hinein, erst am Ende wird sie zur Ausgabe. Geht etwas schief, wird sie gelöscht, und die Ausgabe bleibt, wie sie war.

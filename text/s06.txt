@@ -1,0 +1,3 @@
+Die Datei wird in Stücke von vierundsechzig Kilobyte geschnitten, und jedes wird einzeln mit GCM verschlüsselt. Das berechnet gleichzeitig ein Siegel von sechzehn Byte. Ändert jemand ein Bit, passt das Siegel nicht, und JavaCrypt gibt nichts frei.
+Jedes Stück bekommt eine eigene Nonce: sieben Zufallsbytes, die Nummer des Stücks und ein Kennzeichen, ob es das letzte ist.
+Das Kennzeichen ist der klügste Teil. Schneidet jemand das Ende ab, wird das neue Endstück als letztes geprüft, wurde aber als nicht letztes verschlüsselt. Die Prüfung schlägt fehl. Ebenso bei angehängten oder vertauschten Stücken. Auch der Kopf steckt in jedem Siegel.

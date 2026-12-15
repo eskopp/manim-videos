@@ -1,0 +1,2 @@
+Zuerst der einfache Teil: Sender und Empfänger benutzen denselben Schlüssel, das nennt man symmetrisch. Das älteste Beispiel ist das Caesar Rad: Jeder Buchstabe wird um drei Stellen verschoben. Leicht zu knacken.
+Moderne Verfahren wie AES machen im Kern dasselbe, nur gründlicher: sechzehn Bytes in einem Raster, vier Schritte pro Runde, vierzehn Runden. Ändert man ein einziges Bit der Eingabe, unterscheiden sich dreiundfünfzig von hundertachtundzwanzig Bit der Ausgabe. Den Schlüssel durchzuprobieren, sind zwei hoch zweihundertsechsundfünfzig Möglichkeiten.

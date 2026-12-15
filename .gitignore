@@ -1,0 +1,5 @@
+media/
+__pycache__/
+*.pyc
+media_exphys1/
+output/

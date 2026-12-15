@@ -1,0 +1,2 @@
+Eine echte Testdatei: der Text Hello, JavaCrypt format 1, siebenundzwanzig Byte. Sie beginnt mit J C R Y P T, dann kommen Version, Stückgröße und die Länge des verpackten Schlüssels: dreihundertvierundachtzig Byte.
+Es folgen der Schlüssel und sieben Zufallsbytes, zusammen vierhundertvier Byte Kopf, dann das einzige Stück: siebenundzwanzig Byte Daten und sechzehn Byte Siegel. Insgesamt vierhundertsiebenundvierzig.

@@ -1,0 +1,2 @@
+Warum nicht die ganze Datei mit RSA? Zu langsam, und die Nachricht muss kleiner sein als die Uhr, bei JavaCrypt unter dreihundertvierundachtzig Byte.
+Also machen wir beides: Für jede Datei würfelt JavaCrypt einen neuen AES Schlüssel, verschlüsselt damit die Datei und verpackt nur den kleinen Schlüssel mit RSA, aufgefüllt mit Zufall.

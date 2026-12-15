@@ -1,0 +1,2 @@
+Zum Schluss die Ehrlichkeit: JavaCrypt ist ein Schulprojekt, nie geprüft, und der private Schlüssel hat kein Passwort.
+Aber die Bausteine sind dieselben: ein Schlüssel für die Daten, ein Briefkasten für den Schlüssel und ein Siegel, das jede Veränderung verrät. Danke fürs Zuschauen.

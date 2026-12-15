@@ -1,0 +1,1 @@
+Ein Versprechen: Jede künftige Version liest alte Formate. Darum liegen im Projekt Testdateien für jede Formatversion, mit einem Schlüssel nur für Tests. Die Tests entschlüsseln sie alle, und die alten Dateien dürfen nie geändert werden.

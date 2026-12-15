@@ -1,0 +1,2 @@
+Aber auch der Schlüssel muss zu dir, und im Internet geht das nicht persönlich.
+Die Lösung ist ein Briefkasten: Jeder kann einwerfen, nur du kannst aufschließen. Der Einwurf ist der öffentliche Schlüssel, der Aufschließer der private.

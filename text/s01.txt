@@ -1,0 +1,3 @@
+Stell dir vor, du willst mir eine Datei schicken. Der Weg führt über viele fremde Rechner, und auf jedem könnte jemand mitlesen.
+Also verschlüsselst du sie. Aber damit ich sie öffnen kann, brauche ich deinen Schlüssel. Wie kommt der zu mir, ohne dass ihn jemand mitliest?
+Genau das löst JavaCrypt, ein kleines Java-Programm von mir. Wir schauen uns an, wie es funktioniert, wie man es benutzt und wie der Code gebaut ist.

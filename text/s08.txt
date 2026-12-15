@@ -1,0 +1,3 @@
+Jetzt benutzen wir es. Du brauchst Java ab Version siebzehn und die Jar-Datei von der Release-Seite. Es gibt vier Befehle: Schlüssel erzeugen, verschlüsseln, entschlüsseln und kopieren.
+Ein echter Lauf: ein Schlüsselpaar mit dreitausendzweiundsiebzig Bit, der private nur für dich lesbar. Dann Hello World verschlüsseln, zwölf Byte, heraus kommen vierhundertzweiunddreißig: vierhundertvier Kopf, zwölf Daten, sechzehn Siegel. Entschlüsseln bringt den Text zurück.
+Geht etwas schief, etwa mit falschem Schlüssel oder veränderter Datei, gibt es eine Fehlermeldung, Exit-Code zwei und keine halbfertige Datei. Null heißt Erfolg, eins falsche Benutzung.

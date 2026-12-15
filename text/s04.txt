@@ -1,0 +1,4 @@
+RSA rechnet auf einer Uhr mit fünfundfünfzig Stunden: Nach der Fünfundfünfzig fängt man wieder bei null an. Fünfundfünfzig ist fünf mal elf, und diese beiden Primzahlen sind das Geheimnis.
+Dazu zwei Zahlen: drei zum Verschließen, siebenundzwanzig zum Aufschließen. Drei mal siebenundzwanzig ist einundachtzig, also zwei mal vierzig plus eins.
+Verschließen: Sieben hoch drei ist dreihundertdreiundvierzig, der Rest ist dreizehn. Aufschließen: Dreizehn hoch siebenundzwanzig ergibt wieder die Sieben, denn auf dieser Uhr ist hoch vierzig immer eins.
+Wer mitliest, müsste die Fünfundfünfzig zerlegen. Bei JavaCrypt hat die Uhr dreitausendzweiundsiebzig Bit, das sind neunhundertfünfundzwanzig Stellen, und dafür kennt niemand ein schnelles Verfahren.
