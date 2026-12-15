@@ -152,5 +152,6 @@ Alle Clips lokal rendern (der Befehl erzeugt ausschließlich die Einzelclips):
 
 Ausgabe: output/2026-12-15-versuche/ (eine MP4-Datei je Versuch, 1080p60, ohne Ton).
 Vor dem Rendern empfiehlt sich der obige Prüflauf. Der Befehl überprüft jede tatsächliche Videodauer (höchstens 120 Sekunden), Auflösung,
-Bildrate und fehlende Audiospur. Am Ende erscheint die gesamte Renderzeit. Manim-Caching
-bleibt aktiv. Die einzelnen Clips werden nicht zu einer Langfassung zusammengefügt.
+Bildrate und fehlende Audiospur. Am Ende erscheint die gesamte Renderzeit. Manim-Animationscaching ist deaktiviert, da die Serialisierung der Simulations-Updater
+unter Manim 0.21/Python 3.14 mit einem TypeError in inspect.getclosurevars abbricht.
+LaTeX- und SVG-Zwischendateien können weiterhin wiederverwendet werden. Die einzelnen Clips werden nicht zu einer Langfassung zusammengefügt.

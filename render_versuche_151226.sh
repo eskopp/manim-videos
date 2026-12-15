@@ -23,7 +23,8 @@ mapfile -t SCENES <<< "$scene_names"
 mkdir -p "$OUT" "$MEDIA"
 for scene in "${SCENES[@]}"; do
     echo "== Rendere $scene"
-    "$PYTHON" -m manim -r 1920,1080 --fps 60 --media_dir "$MEDIA" exphys1_versuche_151226.py "$scene"
+    # Work around Manim closure hashing of NumPy Cython functions on Python 3.14.
+    "$PYTHON" -m manim -r 1920,1080 --fps 60 --disable_caching --media_dir "$MEDIA" exphys1_versuche_151226.py "$scene"
     clip="$MEDIA/videos/exphys1_versuche_151226/1080p60/$scene.mp4"
     [[ -s "$clip" ]]
     TMP="$OUT/.$scene.tmp.mp4"

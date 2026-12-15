@@ -20,5 +20,5 @@ class ExperimentTest(unittest.TestCase):
         self.assertIn("-r 1920,1080 --fps 60", script)
         self.assertIn("-c copy -an", script)
         self.assertIn("0 < d <= 120", script)
-        self.assertNotIn("--disable_caching", script)
+        self.assertIn("--disable_caching", script)
         self.assertTrue((ROOT / "render_versuche_151226.sh").stat().st_mode & 0o111)
