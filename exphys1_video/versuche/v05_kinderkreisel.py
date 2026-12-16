@@ -97,8 +97,8 @@ def play(scene):
     trace = path_so_far(samples, clock, 1 / 30, C_FIG, 3, 10.0)
     scene.add(trace)
     clip.say(
-        "Der Dozent stößt die Achse an.",
-        "Jetzt stößt der Dozent die Achse an. Dadurch kommt zur gleichmäßigen Präzession eine Nickbewegung "
+        "Die Achse wird angestoßen.",
+        "Jetzt wird die Achse angestoßen. Dadurch kommt zur gleichmäßigen Präzession eine Nickbewegung "
         "dazu.",
         clock,
         1.0,

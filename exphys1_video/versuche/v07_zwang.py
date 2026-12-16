@@ -44,7 +44,7 @@ def play(scene):
             20,
         )
     )
-    clip.side(tag("Rekonstruktion nach Folie 86 und Tafel", C_NOTE, 16))
+    clip.side(tag("Modellrechnung", C_NOTE, 16))
     clip.say(
         "Eine Plattform dreht um C. Darauf sitzt ein Kreisel mit Gelenk B.",
         "Eine Plattform dreht um die Achse C. Darauf sitzt ein Kreisel, dessen Gelenk nur eine Drehung "
@@ -55,16 +55,15 @@ def play(scene):
     clip.say(
         "Der Rotor dreht schnell um A, und A steht senkrecht auf B.",
         "Der Rotor dreht schnell um seine Figurenachse A, und A steht senkrecht auf B. Das ist der "
-        "Zwang: Der Dozent sagte, was der Kreisel nicht kann, ist die Achse B zu verlassen.",
+        "Zwang: Der Kreisel kann sich nur um B drehen und die Achse B nicht verlassen.",
         bild="Unverändert.",
     )
-    clip.side(tag("Antrieb nicht gesichert", C_NOTE, 16))
     clip.say(
-        "Wie der Rotor angeworfen wurde, ist nicht belegt.",
-        "Wie der Rotor angeworfen wurde, ist in den Unterlagen nicht belegt. Auf einem Foto hält der "
-        "Dozent eine Bohrmaschine an einen Kreisel. Einen Druckluftantrieb belegen die Unterlagen "
-        "nicht. Das Ergebnis des Plattformversuchs ist in der Aufnahme nicht zu verstehen.",
-        bild="Unverändert, Hinweis in der Seitenleiste.",
+        "Modell: Der Rotor dreht gleichmäßig, das Gelenk B dämpft leicht.",
+        "Wir rechnen mit einem Modell: Der Rotor dreht mit gleichbleibender Drehzahl, und die "
+        "Bewegung um B ist leicht gedämpft. Ohne diese Dämpfung würde A um die Endlage hin und her "
+        "schwingen, statt sich einzustellen.",
+        bild="Unverändert.",
     )
 
     clip.step(1)
@@ -101,8 +100,8 @@ def play(scene):
     clip.say(
         "Die Plattform steht, der Rotor dreht, A zeigt in eine Richtung.",
         "Zuerst steht die Plattform. Der Rotor dreht, sein Drehimpuls L, der blaue Pfeil, zeigt "
-        "entlang A. Dann beginnt die Plattform zu drehen. Zur Vereinfachung ist im Modell die "
-        "Bewegung um B leicht gedämpft.",
+        "entlang A. Dann beginnt die Plattform zu drehen, und wir schauen "
+        "von außen auf sie.",
         clock,
         1.0,
         bild="Plattform beginnt zu drehen, A schwenkt um B.",

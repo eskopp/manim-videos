@@ -77,7 +77,7 @@ def play(scene):
     clip = Clip(
         scene,
         "Der Quader mit drei Hauptachsen",
-        "Video aus der Vorlesung, hier nachgerechnet",
+        "Berechnet aus den Eulerschen Gleichungen",
         True,
     )
     rig = cuboid_rig()
@@ -85,7 +85,7 @@ def play(scene):
 
     clip.step(0)
     scene.play(FadeIn(rig))
-    note = tag("Nachgerechnet, kein Originalbild", C_NOTE, 18)
+    note = tag("Berechnete Bewegung", C_NOTE, 18)
     clip.side(note)
     clip.side(
         legend(
@@ -99,15 +99,15 @@ def play(scene):
     )
     clip.say(
         "Ein Quader hat drei Hauptachsen a, b und c.",
-        "Der Dozent zeigte ein Video einer Hochgeschwindigkeitsaufnahme. Ein Quader hat drei "
+        "Ein Quader hat drei "
         "Hauptachsen, senkrecht aufeinander, parallel zu den Kanten. Sie heißen a, b und c, und es gilt "
         "I_a kleiner I_b kleiner I_c.",
         bild="Quader mit rosa a-Achse, grüner b-Achse, blauer c-Achse.",
     )
     clip.say(
         "Der Quader wird um jede Achse angedreht und fliegt frei.",
-        "Im Video wird der Quader nacheinander um jede der drei Achsen in Drehung versetzt und fliegt "
-        "dann frei, ohne Drehmoment. Wir rechnen dieselbe Bewegung aus den Eulerschen Gleichungen nach.",
+        "Man versetzt den Quader nacheinander um jede der drei Achsen in Drehung und lässt ihn "
+        "dann frei fliegen, ohne Drehmoment. Wir rechnen dieselbe Bewegung aus den Eulerschen Gleichungen nach.",
         bild="Unverändert.",
     )
 

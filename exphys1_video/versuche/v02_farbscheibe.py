@@ -75,9 +75,9 @@ def play(scene):
     )
     clip.say(
         "Eine Kamera projiziert die Scheibe an die Wand.",
-        "Im Hörsaal wurde die Scheibe mit einer Kamera an die Wand projiziert. Eine Folie zeigt "
-        "dasselbe Bild. Hier ist es nachgezeichnet, ohne das Originalbild.",
-        bild="Unverändert. Das Bild ist nachgezeichnet, kein Originalfoto.",
+        "Im Versuch wird die Scheibe mit einer Kamera an die Wand projiziert, damit alle sie sehen "
+        "können. Hier ist das Bild gezeichnet und berechnet.",
+        bild="Unverändert. Das Bild ist gezeichnet und berechnet.",
     )
 
     clip.say(
@@ -107,8 +107,8 @@ def play(scene):
     scene.add(cells, outline, hub)
     scene.play(FadeIn(path), FadeIn(point))
     clip.say(
-        "Der Dozent stößt den Kreisel an, er nutiert.",
-        "Jetzt stößt der Dozent den Kreisel an. Er nutiert, und die momentane Drehachse wandert. Der "
+        "Der Kreisel wird angestoßen und nutiert.",
+        "Jetzt wird der Kreisel angestoßen. Er nutiert, und die momentane Drehachse wandert. Der "
         "gelbe Punkt zeigt, wo die Achse ω die Scheibe durchstößt. Er läuft auf einem Kreis um die "
         "Mitte.",
         clock,

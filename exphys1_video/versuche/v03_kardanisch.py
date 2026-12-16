@@ -80,8 +80,8 @@ def play(scene):
     scene.add(l_fixed)
     clip.side(legend([(C_L, "L  Drehimpuls, im Raum fest")], 20))
     clip.say(
-        "Der Rotor dreht schnell, der Dozent kippt den Rahmen.",
-        "Der Dozent bringt den Rotor auf Touren. Der Drehimpuls L zeigt entlang der Rotorachse, der "
+        "Der Rotor dreht schnell, der Rahmen wird gekippt.",
+        "Der Rotor wird auf Touren gebracht. Der Drehimpuls L zeigt entlang der Rotorachse, der "
         "blaue Pfeil. Dann dreht und kippt er den ganzen Rahmen in verschiedene Richtungen.",
         free,
         1.0,
@@ -99,7 +99,7 @@ def play(scene):
     )
     clip.say(
         "Drehmomentfrei, aber nicht kräftefrei: Die Kräfte heben sich auf.",
-        "Eine Korrektur zur Vorlesung: Der Kreisel ist drehmomentfrei, aber nicht kräftefrei. "
+        "Genau genommen ist der Kreisel drehmomentfrei, aber nicht kräftefrei. "
         "Schwerkraft und Lagerkräfte wirken weiter. Sie heben sich auf, und sie haben keinen "
         "Hebelarm um den Massenmittelpunkt.",
         free,
@@ -161,8 +161,8 @@ def play(scene):
     clip.step(1)
     scene.play(FadeIn(mass))
     clip.say(
-        "Der Dozent schraubt ein Zusatzgewicht an die Rotorachse.",
-        "Jetzt schraubt der Dozent ein Zusatzgewicht an die Achse. Der Massenmittelpunkt wandert aus "
+        "Ein Zusatzgewicht wird an die Rotorachse geschraubt.",
+        "Jetzt wird ein Zusatzgewicht an die Achse geschraubt. Der Massenmittelpunkt wandert aus "
         "dem Schnittpunkt der drei Achsen heraus. Aus dem drehmomentfreien Kreisel wird ein schwerer "
         "Kreisel.",
         bild="Violetter Punkt, das Zusatzgewicht, nahe der Mitte der Rotorachse.",

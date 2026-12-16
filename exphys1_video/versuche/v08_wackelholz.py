@@ -92,7 +92,7 @@ def play(scene):
     clip.side(tag("Schema, nicht berechnet", C_NOTE, 18))
     clip.say(
         "Ein länglicher Körper mit gewölbter Unterseite, wie ein kleiner Kahn.",
-        "Zum Schluss der Stunde fragte der Dozent: Kennen Sie das keltische Wackelholz? Es ist ein "
+        "Das keltische Wackelholz ist ein "
         "länglicher Körper mit gewölbter Unterseite, ähnlich einem kleinen Kahn. Links sehen wir ihn "
         "von oben, rechts von der Seite.",
         bild="Draufsicht mit Längsachse, Seitenansicht mit gewölbter Unterseite.",
@@ -100,7 +100,7 @@ def play(scene):
     clip.say(
         "Er liegt auf der Wölbung und kann wippen.",
         "Er liegt auf seiner Wölbung und kann dabei wippen und sich um die senkrechte Achse drehen. "
-        "Die Vorlesung zeigte das Spielzeug. Eine Erklärung gab es dort nicht.",
+        "Es ist ein altes Spielzeug, das sich scheinbar nur in eine Richtung richtig drehen lässt.",
         bild="Unverändert.",
     )
 
@@ -116,7 +116,7 @@ def play(scene):
     scene.play(FadeIn(spin_arrow))
     clip.say(
         "Er dreht sich normal in die eine Richtung.",
-        "Der Dozent dreht das Wackelholz zuerst in der einen Richtung. Es dreht sich normal und "
+        "Man dreht das Wackelholz zuerst in der einen Richtung. Es dreht sich normal und "
         "gleichmäßig weiter. Der gelbe Pfeil zeigt die Drehrichtung.",
         clock,
         1.0,
@@ -158,8 +158,9 @@ def play(scene):
         bild="Der Körper dreht weiter in der Vorzugsrichtung.",
     )
     clip.say(
-        "Der Dozent fragte, ob man das versteht.",
-        "Der Dozent fragte, ob man das versteht, und lud ein, es nach der Vorlesung selbst zu drehen.",
+        "Zum Selbstausprobieren: in beide Richtungen drehen.",
+        "Wer ein Wackelholz hat, kann es selbst in beide Richtungen drehen. Nur in einer Richtung "
+        "dreht es sich ruhig weiter, in der anderen kehrt es um.",
         clock,
         1.0,
         minimum=16.0,
@@ -168,8 +169,7 @@ def play(scene):
 
     clip.step(3)
     clip.side_clear()
-    clip.side(tag("Erklärung aus der Literatur,", C_NOTE, 16))
-    clip.side(tag("in der Vorlesung nicht gegeben", C_NOTE, 16))
+    clip.side(tag("Erklärung aus der Literatur", C_NOTE, 16))
     axes_pair = VGroup(
         Line([-1.3, 0, 0], [1.3, 0, 0], color=C_FIG, stroke_width=4),
         Line([-1.3, 0, 0], [1.3, 0, 0], color=C_L, stroke_width=4).rotate(MISALIGNMENT),

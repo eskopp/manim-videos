@@ -2,7 +2,7 @@
 
 *Gefesselter Kreisel auf der drehenden Plattform*
 
-Videolänge: 2:49 min. Sprechtext: 339 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:34 min.
+Videolänge: 2:44 min. Sprechtext: 330 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:30 min.
 
 Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so lang, dass er in den Abschnitt passt. Sprich ihn ruhig und mach vor jedem neuen Abschnitt eine kleine Pause.
 
@@ -14,43 +14,43 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **0:19**  Im Bild: Unverändert.
 
-> Der Rotor dreht schnell um seine Figurenachse A, und A steht senkrecht auf B. Das ist der Zwang: Der Dozent sagte, was der Kreisel nicht kann, ist die Achse B zu verlassen.
+> Der Rotor dreht schnell um seine Figurenachse A, und A steht senkrecht auf B. Das ist der Zwang: Der Kreisel kann sich nur um B drehen und die Achse B nicht verlassen.
 
-**0:35**  Im Bild: Unverändert, Hinweis in der Seitenleiste.
+**0:34**  Im Bild: Unverändert.
 
-> Wie der Rotor angeworfen wurde, ist in den Unterlagen nicht belegt. Auf einem Foto hält der Dozent eine Bohrmaschine an einen Kreisel. Einen Druckluftantrieb belegen die Unterlagen nicht. Das Ergebnis des Plattformversuchs ist in der Aufnahme nicht zu verstehen.
+> Wir rechnen mit einem Modell: Der Rotor dreht mit gleichbleibender Drehzahl, und die Bewegung um B ist leicht gedämpft. Ohne diese Dämpfung würde A um die Endlage hin und her schwingen, statt sich einzustellen.
 
 ## Durchführung
 
-**0:55**  Im Bild: Plattform beginnt zu drehen, A schwenkt um B.
+**0:52**  Im Bild: Plattform beginnt zu drehen, A schwenkt um B.
 
-> Zuerst steht die Plattform. Der Rotor dreht, sein Drehimpuls L, der blaue Pfeil, zeigt entlang A. Dann beginnt die Plattform zu drehen. Zur Vereinfachung ist im Modell die Bewegung um B leicht gedämpft.
+> Zuerst steht die Plattform. Der Rotor dreht, sein Drehimpuls L, der blaue Pfeil, zeigt entlang A. Dann beginnt die Plattform zu drehen, und wir schauen von außen auf sie.
 
 ## Beobachtung
 
-**1:11**  Im Bild: Der Winkel A–C sinkt und bleibt dann konstant.
+**1:06**  Im Bild: Der Winkel A–C sinkt und bleibt dann konstant.
 
 > Beobachtung: Die Achse A des Rotors schwenkt um B und stellt sich so ein, dass sie auf die Drehachse C der Plattform zukommt. Erst dann hört die Drehung um B auf.
 
-**1:26**  Im Bild: Winkelanzeige bleibt bei etwa 40 Grad.
+**1:21**  Im Bild: Winkelanzeige bleibt bei etwa 40 Grad.
 
 > In der Endlage liegen A, B und C in einer Ebene. Der Winkel zu C ist nicht null, sondern 40 Grad, denn A muss auf B senkrecht stehen. Näher kann A der Achse C nicht kommen.
 
-**1:43**  Im Bild: L zeigt in Drehrichtung der Plattform.
+**1:38**  Im Bild: L zeigt in Drehrichtung der Plattform.
 
 > Der Rotor stellt sich so ein, dass sein Drehimpuls möglichst gleichsinnig zur Drehung der Plattform zeigt. Das ist die stabile Lage. Die entgegengesetzte Lage ist nur ein labiles Gleichgewicht.
 
-**1:57**  Im Bild: Unverändert.
+**1:52**  Im Bild: Unverändert.
 
 > Hätte A oben einen roten Punkt, würde er immer zur Plattformachse zeigen. Auf der Erde zeigt er zum geographischen Nordpol, und man hat einen Kompass gebaut: den Kreiselkompass.
 
 ## Erklärung
 
-**2:12**  Im Bild: Pfeile ω, M und der Anteil M∥ längs B.
+**2:07**  Im Bild: Pfeile ω, M und der Anteil M∥ längs B.
 
 > Warum? Damit L mit der Plattform mitdreht, wäre das Drehmoment M gleich ω kreuz L nötig, mit ω der Plattform. Die Lager liefern aber nur den Anteil senkrecht zu B.
 
-**2:26**  Im Bild: Der grüne Anteil M∥ schrumpft auf null.
+**2:22**  Im Bild: Der grüne Anteil M∥ schrumpft auf null.
 
 > Der Anteil M parallel zu B kann kein Lager liefern. Er fehlt, und L bleibt gegenüber der Plattform zurück und schwenkt um B. In der Endlage liegen ω, L und B in einer Ebene, M parallel ist null, und die Drehung um B ist zu Ende.
 

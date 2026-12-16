@@ -23,7 +23,7 @@ def play(scene):
     clip.side(legend([(C_NOTE, "Haltepunkt (Hand)"), (C_G, "beschwerte Felge")], 20))
     clip.say(
         "Ein altes Vorderrad mit beschwerter Felge, an der Achse gehalten.",
-        "Der Dozent empfahl, vor dem Verschrotten eines alten Fahrrads das Vorderrad auszubauen. Die "
+        "Man baut das Vorderrad eines alten Fahrrads aus. Die "
         "Felge wird mit einem Gewicht beschwert, damit das Trägheitsmoment groß ist. Eine Achse "
         "führt hindurch, man kann das Rad auf einer Seite halten.",
         bild="Rad mit schwerer Felge, Achse waagerecht, orange Haltepunkt.",
@@ -54,7 +54,7 @@ def play(scene):
     clip.side(legend([(C_R, "r  Hebelarm"), (C_G, "m g  Gewichtskraft"), (C_M, "M = r × m g")], 20))
     clip.say(
         "Erster Versuch: Das ruhende Rad wird losgelassen und fällt.",
-        "Zuerst lässt der Dozent das ruhende Rad los. Es hat keinen Drehimpuls, der sich dem Drehmoment "
+        "Zuerst lässt man das ruhende Rad los. Es hat keinen Drehimpuls, der sich dem Drehmoment "
         "widersetzt, und kippt nach unten, wie ein Pendel.",
         clock,
         0.5,
@@ -94,7 +94,7 @@ def play(scene):
     scene.play(Create(rope), Create(bar))
     clip.say(
         "Gegenprobe: In der Schlinge fällt das schnelle Rad auch nicht.",
-        "Als Gegenprobe gegen den Verdacht, es klebe etwas an der Hand, hängt der Dozent die Achse in "
+        "Als Gegenprobe gegen den Verdacht, es klebe etwas an der Hand, hängt man die Achse in "
         "eine Schlinge. Auch dann fällt das drehende Rad nicht, sondern präzediert.",
         clock,
         1.0,
@@ -129,7 +129,7 @@ def play(scene):
     )
     clip.say(
         "Beispiel mit Modellzahlen: ω_P etwa 1,6 pro Sekunde.",
-        "Ein Rechenbeispiel mit Modellzahlen, nicht aus der Vorlesung: Masse 3 Kilogramm, Hebelarm 0,2 "
+        "Ein Rechenbeispiel mit Modellzahlen: Masse 3 Kilogramm, Hebelarm 0,2 "
         "Meter, Trägheitsmoment 0,12 Kilogramm mal Quadratmeter und 5 Umdrehungen pro Sekunde. Dann "
         "ist ω_P etwa 1,6 pro Sekunde, ein Umlauf dauert rund 4 Sekunden.",
         clock,
@@ -137,10 +137,9 @@ def play(scene):
         bild="Das Rad kreist einmal in etwa 4 Sekunden.",
     )
     clip.say(
-        "Der Dozent bat, das Rad nach der Vorlesung selbst anzuwerfen.",
-        "Der Dozent bat die Studierenden, das Rad nach der Vorlesung selbst anzuwerfen und zu fühlen, "
-        "was es heißt, die Richtung der Drehachse zu ändern. Man übt dann selbst ein Drehmoment aus, "
-        "und das spürt man deutlich.",
+        "Zum Selbstausprobieren: Das Rad anwerfen und die Achse kippen.",
+        "Wer so ein Rad hat, kann es selbst anwerfen und fühlen, was es heißt, die Richtung der "
+        "Drehachse zu ändern. Man übt dann selbst ein Drehmoment aus, und das spürt man deutlich.",
         clock,
         1.0,
         minimum=8.0,

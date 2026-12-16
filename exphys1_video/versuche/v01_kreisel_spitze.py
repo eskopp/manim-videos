@@ -33,8 +33,8 @@ def play(scene):
     clip.say(
         "Die Figurenachse ist die Symmetrieachse des Kreisels.",
         "Die grüne Linie ist die Figurenachse, die Symmetrieachse des Kreisels. Der Kreisel ist also "
-        "näherungsweise drehmomentfrei gelagert. Im Hörsaal war das nur eingeschränkt zu sehen: "
-        "Beim Schrägstellen rutschte die Spitze etwas aus der Mulde.",
+        "näherungsweise drehmomentfrei gelagert. Man kann ihn schräg stellen, ohne dass er umkippt, "
+        "solange die Spitze in der Mulde bleibt.",
         bild="Unverändert, der Kreisel steht noch.",
     )
 
@@ -66,8 +66,8 @@ def play(scene):
     )
     scene.add(l_run, figure, w_arrow, trace)
     clip.say(
-        "Der Dozent stößt den Kreisel seitlich an, hier in Zeitlupe.",
-        "Jetzt stößt der Dozent den Kreisel seitlich an. Wir sehen die Bewegung in Zeitlupe. Durch "
+        "Ein seitlicher Stoß, hier in Zeitlupe.",
+        "Jetzt stößt man den Kreisel seitlich an. Wir sehen die Bewegung in Zeitlupe. Durch "
         "den Stoß dreht der Kreisel nicht mehr genau um seine Figurenachse.",
         run.playback,
         SLOW,

@@ -2,7 +2,7 @@
 
 *Die momentane Drehachse sichtbar machen*
 
-Videolänge: 2:54 min. Sprechtext: 347 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:37 min.
+Videolänge: 2:53 min. Sprechtext: 345 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:36 min.
 
 Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so lang, dass er in den Abschnitt passt. Sprich ihn ruhig und mach vor jedem neuen Abschnitt eine kleine Pause.
 
@@ -12,9 +12,9 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 > Auf der Figurenachse eines symmetrischen Kreisels sitzt eine Scheibe, die in drei Sektoren geteilt ist: rot, weiß und schwarz. Wir schauen hier genau in Richtung der Figurenachse auf sie, so wie sie sich mit dem Kreisel mitdreht.
 
-**0:19**  Im Bild: Unverändert. Das Bild ist nachgezeichnet, kein Originalfoto.
+**0:19**  Im Bild: Unverändert. Das Bild ist gezeichnet und berechnet.
 
-> Im Hörsaal wurde die Scheibe mit einer Kamera an die Wand projiziert. Eine Folie zeigt dasselbe Bild. Hier ist es nachgezeichnet, ohne das Originalbild.
+> Im Versuch wird die Scheibe mit einer Kamera an die Wand projiziert, damit alle sie sehen können. Hier ist das Bild gezeichnet und berechnet.
 
 **0:31**  Im Bild: Unverändert, die Sektoren sind einzeln zu sehen.
 
@@ -28,33 +28,33 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **1:10**  Im Bild: Gelber Punkt auf einem Kreis um die Mitte, die scharfe Stelle wandert mit.
 
-> Jetzt stößt der Dozent den Kreisel an. Er nutiert, und die momentane Drehachse wandert. Der gelbe Punkt zeigt, wo die Achse ω die Scheibe durchstößt. Er läuft auf einem Kreis um die Mitte.
+> Jetzt wird der Kreisel angestoßen. Er nutiert, und die momentane Drehachse wandert. Der gelbe Punkt zeigt, wo die Achse ω die Scheibe durchstößt. Er läuft auf einem Kreis um die Mitte.
 
 ## Beobachtung
 
-**1:26**  Im Bild: Scharfe Zone wandert mit dem gelben Punkt.
+**1:25**  Im Bild: Scharfe Zone wandert mit dem gelben Punkt.
 
 > Die Beobachtung: Die scharfe Stelle folgt dem gelben Punkt. Genau dort, wo die momentane Drehachse die Scheibe durchstößt, sind die Farbsektoren zu erkennen. Überall sonst sind die Farben verwischt.
 
-**1:40**  Im Bild: Der gelbe Punkt bleibt abseits der Mitte und kreist.
+**1:39**  Im Bild: Der gelbe Punkt bleibt abseits der Mitte und kreist.
 
 > Der Punkt liegt nicht in der Mitte. Die momentane Drehachse fällt also nicht mit der Figurenachse zusammen, sondern wandert um sie herum. Genau das macht der Versuch sichtbar.
 
 ## Erklärung
 
-**1:56**  Im Bild: Formel v = ω r senkrecht in der Seitenleiste.
+**1:55**  Im Bild: Formel v = ω r senkrecht in der Seitenleiste.
 
 > Warum? Ein Punkt im Abstand r senkrecht zur momentanen Drehachse bewegt sich mit der Bahngeschwindigkeit v gleich ω mal r. Nahe der Achse ist r klein, also bewegt sich die Scheibe dort kaum.
 
-**2:11**  Im Bild: Scharfe Mitte um den Punkt, graue Außenzone.
+**2:10**  Im Bild: Scharfe Mitte um den Punkt, graue Außenzone.
 
 > Weil sich die Scheibe dort kaum bewegt, sieht das Auge die einzelnen Farben. Weiter außen ist v groß, und die drei Farben verschmieren zu einem Mittelton.
 
-**2:24**  Im Bild: Gelber Kreis, Punkt läuft darauf.
+**2:23**  Im Bild: Gelber Kreis, Punkt läuft darauf.
 
 > Der gelbe Kreis zeigt die Bahn des Durchstoßpunktes. Ihr Radius hängt davon ab, wie weit ω von der Figurenachse entfernt liegt. Ein stärkerer Stoß ergibt einen größeren Kreis, ohne Stoß schrumpft er zu einem Punkt in der Mitte.
 
-**2:42**  Im Bild: Der gelbe Punkt läuft weiter auf dem Kreis.
+**2:41**  Im Bild: Der gelbe Punkt läuft weiter auf dem Kreis.
 
 > Zusammengefasst: Die Farbscheibe macht die momentane Drehachse sichtbar. Sie liegt beim nutierenden Kreisel nicht in der Figurenachse, sondern läuft um sie herum.
 
