@@ -8,8 +8,8 @@ class ExperimentTest(unittest.TestCase):
     def test_registry(self):
         from exphys1_versuche_151226 import SCENES, SCENE_NAMES
 
-        self.assertEqual(len(SCENES), 8)
-        self.assertEqual(len(set(SCENE_NAMES)), 8)
+        self.assertEqual(len(SCENES), 9)
+        self.assertEqual(len(set(SCENE_NAMES)), 9)
         registered = {s.section.__name__.rsplit(".", 1)[-1] for s in SCENES}
         files = {p.stem for p in (ROOT / "exphys1_video/versuche").glob("v*.py")}
         self.assertEqual(registered, files)

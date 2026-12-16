@@ -76,7 +76,7 @@ Formatiert mit `black .` (Zeilenlänge 100, siehe `pyproject.toml`).
 
 ## Experimentvideos (15.12.2026)
 
-Acht stumme Einzelvideos, je etwa 3 Minuten, nur zu den tatsächlich gezeigten Versuchen. Zu jedem
+Neun stumme Einzelvideos, je etwa 3 Minuten, nur zu den tatsächlich gezeigten Versuchen. Zu jedem
 Video gibt es eine Markdown-Datei mit dem Sprechtext, den du selbst einsprichst. Es gibt keine
 KI-Stimme, keine Musik und keine Originalmedien. Die Notation ist die der Vorlesung. Modellwerte
 sind keine Messwerte.
@@ -91,6 +91,7 @@ sind keine Messwerte.
 | V06 | Quader mit drei Hauptachsen (Video der Vorlesung, nachgerechnet) |
 | V07 | Kreisel unter Zwang und Kreiselkompass (Ausgang des Versuchs nicht gesichert) |
 | V08 | Keltisches Wackelholz (Schema, Erklärung aus der Literatur) |
+| V09 | Stehaufkreisel (Schema mit exakter Höhe des Schwerpunkts, Erklärung aus der Literatur) |
 
 Der schwebende Kreisel kam im Hörsaal nicht zustande und ist nicht dabei. Erdpräzession und
 Elastizität gehören zu keinem Versuch und sind deshalb nicht Teil dieser Videos.
