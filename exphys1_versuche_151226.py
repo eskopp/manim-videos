@@ -1,9 +1,16 @@
 """Einzelclips zur Experimentalphysik 1 vom 15.12.2026."""
+
 from manim import Scene, ThreeDScene
 from exphys1_video.theme import BG
 from exphys1_video.versuche import (
-    v01_kreisel_spitze, v02_farbscheibe, v03_kardanisch, v04_fahrrad,
-    v05_kinderkreisel, v06_quader, v07_zwang, v08_wackelholz,
+    v01_kreisel_spitze,
+    v02_farbscheibe,
+    v03_kardanisch,
+    v04_fahrrad,
+    v05_kinderkreisel,
+    v06_quader,
+    v07_zwang,
+    v08_wackelholz,
 )
 
 
@@ -51,12 +58,18 @@ class V07Zwang(Spatial):
     section = v07_zwang
 
 
-class V08Wackelholz(Spatial):
+class V08Wackelholz(Flat):
     section = v08_wackelholz
 
 
 SCENES = [
-    V01KreiselSpitze, V02Farbscheibe, V03Kardanisch, V04Fahrrad,
-    V05Kinderkreisel, V06Quader, V07Zwang, V08Wackelholz,
+    V01KreiselSpitze,
+    V02Farbscheibe,
+    V03Kardanisch,
+    V04Fahrrad,
+    V05Kinderkreisel,
+    V06Quader,
+    V07Zwang,
+    V08Wackelholz,
 ]
 SCENE_NAMES = [scene.__name__ for scene in SCENES]

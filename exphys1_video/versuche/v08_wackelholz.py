@@ -1,53 +1,198 @@
-"""Keltisches Wackelholz: qualitative Illustration, keine numerische Simulation."""
 from manim import *
+
 from exphys1_video.theme import *
-from exphys1_video.three_d import *
-from exphys1_video.versuche.frame import Steps, beat
+from exphys1_video.three_d import Playback
+from exphys1_video.versuche.frame import Clip
+
+TOP_CENTER = np.array([-4.6, -0.25, 0.0])
+SIDE_CENTER = np.array([0.3, -0.25, 0.0])
+LENGTH, WIDTH = 3.0, 1.2
+SPEED = 1.5
+REVERSE_AT = 46.0
+END = 90.0
+MISALIGNMENT = np.radians(12)
+
+
+def sigmoid(x):
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+def spin_rate(t):
+    """Schematisch: erst gleichmäßig in der bevorzugten Richtung, dann entgegengesetzt gestartet."""
+    if t < 20.0:
+        return SPEED * (1.0 - 0.01 * t)
+    return SPEED * (-1.0 + 2.0 * sigmoid((t - REVERSE_AT) / 5.5))
+
+
+def rocking(t):
+    if t < 22.0:
+        return 0.0
+    return 0.32 * np.exp(-(((t - REVERSE_AT) / 10.0) ** 2)) * np.sin(2 * np.pi * 0.75 * t)
+
+
+TIMES = np.arange(0.0, END + 0.02, 0.02)
+ANGLE = np.cumsum([spin_rate(t) * 0.02 for t in TIMES])
+
+
+def angle_at(t):
+    return float(np.interp(t, TIMES, ANGLE))
+
+
+def side_profile(angle):
+    arc = [
+        [LENGTH / 2 * np.cos(a), 0.55 * np.sin(a), 0.0] for a in np.linspace(np.pi, 2 * np.pi, 40)
+    ]
+    shape = Polygon(*arc, color=C_AXIS, fill_color=PANEL, fill_opacity=0.9, stroke_width=3)
+    shape.rotate(angle, about_point=ORIGIN)
+    return shape.shift(SIDE_CENTER + UP * 0.55)
 
 
 def play(scene):
-    setup(scene, 65, -55, zoom=0.9)
-    say = Say(scene, fixed=True)
-    head = heading("Das keltische Wackelholz", "Schematische Rekonstruktion – keine Messdaten")
-    hud_in(scene, head)
-    steps = Steps(scene, head, fixed=True)
-    scene.add(floor_grid(3, 1, EDGE, -0.1))
-    steps.go(0)
-    # Drahtmodell einer gewölbten Unterseite mit schiefen Hauptachsen.
-    base = VGroup()
-    for angle in np.linspace(0, TAU, 13)[:-1]:
-        pts = [np.array([1.5*np.sin(t)*np.cos(angle), 0.55*np.sin(t)*np.sin(angle),
-                         -0.32*np.cos(t)]) for t in np.linspace(0, PI/2, 25)]
-        base.add(VMobject(color=C_NOTE, stroke_width=2).set_points_as_corners(pts))
-    base.add(Ellipse(width=3, height=1.1, color=C_NOTE, fill_opacity=0.3))
-    base.add(line3(-RIGHT*1.35, RIGHT*1.35, C_FIG, 4))
-    body = Rig(base)
-    body.pose(np.eye(3), OUT*0.34)
-    scene.play(FadeIn(body))
-    beat(scene, say, "Ein längliches, unten gewölbtes Holzstück liegt auf einer ebenen Fläche. Die bevorzugte Drehrichtung hängt vom konkreten Körper ab.")
-    steps.go(1)
-    yaw = ValueTracker(0)
-    pitch = ValueTracker(0)
-    def pose(m):
-        r = rotation_about(OUT, yaw.get_value()) @ rotation_about(UP, pitch.get_value())
-        # Keep the schematic body above the floor as it rocks.
-        m.pose(r, OUT*(0.34 + 1.5*abs(np.sin(pitch.get_value()))))
-    body.add_updater(pose)
-    beat(scene, say, "In einer Richtung dreht es sich zunächst ruhig.")
-    scene.play(yaw.animate.set_value(4*PI), run_time=5, rate_func=linear)
-    steps.go(2)
-    beat(scene, say, "Dreht man es entgegengesetzt, beginnt es zu wackeln und kehrt seine Drehrichtung um.")
-    scene.play(yaw.animate.set_value(2*PI), run_time=3, rate_func=linear)
-    for k in range(6):
-        scene.play(pitch.animate.set_value((-1)**k * (0.16 + 0.02*k)),
-                   yaw.animate.set_value((2 - (k+1)/6)*PI), run_time=0.45)
-    scene.play(pitch.animate.set_value(0), run_time=0.5)
-    scene.play(yaw.animate.set_value(5*PI), run_time=4, rate_func=linear)
-    body.clear_updaters()
-    steps.go(3)
-    beat(scene, say, "Ergänzende Erklärung: Hauptträgheitsachsen und Krümmungsachsen sind leicht gegeneinander verdreht. Dadurch koppeln Drehung und Wackeln.")
-    law = formula(r"\dot{\boldsymbol L}=\boldsymbol M_{\rm Kontakt}", C_M, 0.85)
-    hud_in(scene, law.to_corner(DL, buff=0.5).shift(UP*1.5))
-    beat(scene, say, "Der Kontakt mit dem Tisch kann ein äußeres Drehmoment ausüben. Der Drehimpuls des Holzes allein bleibt deshalb nicht erhalten.", minimum=8)
-    beat(scene, say, "Die Umkehr wurde in der Vorlesung gezeigt. Diese Animation veranschaulicht sie qualitativ, ohne den genauen Bewegungsablauf zu simulieren.")
-    scene.play(FadeOut(*scene.mobjects))
+    clip = Clip(scene, "Das keltische Wackelholz", "Es dreht sich nur in eine Richtung richtig")
+    clock = Playback(END)
+    body = Ellipse(width=LENGTH, height=WIDTH, color=C_AXIS, fill_color=PANEL, fill_opacity=0.9)
+
+    def top_at(angle):
+        group = VGroup(
+            Ellipse(width=LENGTH, height=WIDTH, color=C_AXIS, fill_color=PANEL, fill_opacity=0.9),
+            Line([-LENGTH / 2, 0, 0], [LENGTH / 2, 0, 0], color=C_FIG, stroke_width=4),
+            Dot([LENGTH / 2 - 0.2, 0, 0], radius=0.1, color=C_NOTE),
+        )
+        group.rotate(angle, about_point=ORIGIN)
+        return group.shift(TOP_CENTER)
+
+    del body
+    top = always_redraw(lambda: top_at(angle_at(clock.now())))
+    side = always_redraw(lambda: side_profile(rocking(clock.now())))
+    ground = Line(
+        SIDE_CENTER + [-2.0, 0.0, 0], SIDE_CENTER + [2.0, 0.0, 0], color=EDGE, stroke_width=3
+    )
+    top_label = sans("Draufsicht", 22, MUTED).move_to([TOP_CENTER[0], 1.6, 0])
+    side_label = sans("Seitenansicht", 22, MUTED).move_to([SIDE_CENTER[0], 1.6, 0])
+
+    def arrow_now():
+        sign = 1.0 if spin_rate(clock.now()) >= 0 else -1.0
+        start = np.pi * 0.15 if sign > 0 else np.pi * 0.85
+        return CurvedArrow(
+            TOP_CENTER + 1.7 * np.array([np.cos(start), np.sin(start), 0.0]),
+            TOP_CENTER
+            + 1.7 * np.array([np.cos(start + sign * 1.2), np.sin(start + sign * 1.2), 0.0]),
+            angle=sign * 0.9,
+            color=C_W,
+            stroke_width=5,
+        )
+
+    spin_arrow = always_redraw(arrow_now)
+
+    clip.step(0)
+    scene.play(FadeIn(top), FadeIn(side), FadeIn(ground), FadeIn(top_label), FadeIn(side_label))
+    clip.side(
+        legend([(C_FIG, "Längsachse"), (C_NOTE, "markierter Endpunkt"), (C_W, "Drehrichtung")], 20)
+    )
+    clip.side(tag("Schema, nicht berechnet", C_NOTE, 18))
+    clip.say(
+        "Ein länglicher Körper mit gewölbter Unterseite, wie ein kleiner Kahn.",
+        "Zum Schluss der Stunde fragte der Dozent: Kennen Sie das keltische Wackelholz? Es ist ein "
+        "länglicher Körper mit gewölbter Unterseite, ähnlich einem kleinen Kahn. Links sehen wir ihn "
+        "von oben, rechts von der Seite.",
+        bild="Draufsicht mit Längsachse, Seitenansicht mit gewölbter Unterseite.",
+    )
+    clip.say(
+        "Er liegt auf der Wölbung und kann wippen.",
+        "Er liegt auf seiner Wölbung und kann dabei wippen und sich um die senkrechte Achse drehen. "
+        "Die Vorlesung zeigte das Spielzeug. Eine Erklärung gab es dort nicht.",
+        bild="Unverändert.",
+    )
+
+    clip.say(
+        "Zwei Bewegungen: Drehen um die Hochachse und Wippen.",
+        "Auf das Wackelholz wirken gleich zwei Bewegungen zusammen: das Drehen um die senkrechte "
+        "Achse und das Wippen vor und zurück. Die Frage ist, warum es manchmal die Drehrichtung "
+        "umkehrt.",
+        bild="Unverändert.",
+    )
+
+    clip.step(1)
+    scene.play(FadeIn(spin_arrow))
+    clip.say(
+        "Er dreht sich normal in die eine Richtung.",
+        "Der Dozent dreht das Wackelholz zuerst in der einen Richtung. Es dreht sich normal und "
+        "gleichmäßig weiter. Der gelbe Pfeil zeigt die Drehrichtung.",
+        clock,
+        1.0,
+        bild="Der Körper dreht sich gleichmäßig, die Seitenansicht ruht.",
+    )
+    clock.clock.set_value(22.0)
+    clip.say(
+        "Dann dreht er es in die andere Richtung.",
+        "Jetzt dreht er das Wackelholz in die andere Richtung. Der Pfeil zeigt jetzt entgegen der "
+        "vorigen Drehrichtung.",
+        clock,
+        1.0,
+        bild="Der Pfeil wechselt die Richtung, der Körper dreht andersherum.",
+    )
+
+    clip.step(2)
+    clip.say(
+        "Es beginnt zu wippen, die Drehung wird langsamer.",
+        "Jetzt beginnt es zu wippen. Die Seitenansicht zeigt das Kippen, und die Drehung wird "
+        "langsamer. Das Wippen wird immer größer.",
+        clock,
+        1.0,
+        bild="Die Seitenansicht wippt, die Drehung bremst.",
+    )
+    clip.say(
+        "Dann steht es kurz still und dreht sich zurück.",
+        "Dann steht die Drehung kurz still, und das Wackelholz dreht sich wieder in die ursprüngliche "
+        "Richtung zurück. Das Wippen klingt dabei ab.",
+        clock,
+        1.0,
+        bild="Der Pfeil wechselt wieder, das Wippen klingt ab.",
+    )
+    clip.say(
+        "Die Vorzugsrichtung gehört zum einzelnen Körper.",
+        "Wichtig: Die bevorzugte Richtung hängt von der Bauform dieses einen Wackelholzes ab. Dreht man "
+        "es in diese Richtung, bleibt es ruhig. Dreht man es andersherum, kehrt es um.",
+        clock,
+        1.0,
+        bild="Der Körper dreht weiter in der Vorzugsrichtung.",
+    )
+    clip.say(
+        "Der Dozent fragte, ob man das versteht.",
+        "Der Dozent fragte, ob man das versteht, und lud ein, es nach der Vorlesung selbst zu drehen.",
+        clock,
+        1.0,
+        minimum=16.0,
+        bild="Der Körper dreht weiter in der ursprünglichen Richtung.",
+    )
+
+    clip.step(3)
+    clip.side_clear()
+    clip.side(tag("Erklärung aus der Literatur,", C_NOTE, 16))
+    clip.side(tag("in der Vorlesung nicht gegeben", C_NOTE, 16))
+    axes_pair = VGroup(
+        Line([-1.3, 0, 0], [1.3, 0, 0], color=C_FIG, stroke_width=4),
+        Line([-1.3, 0, 0], [1.3, 0, 0], color=C_L, stroke_width=4).rotate(MISALIGNMENT),
+    )
+    axes_pair.move_to(SIDE_CENTER + UP * 1.0)
+    clip.side(legend([(C_FIG, "Achsen der Wölbung"), (C_L, "Hauptträgheitsachsen")], 20))
+    scene.play(FadeIn(axes_pair))
+    clip.say(
+        "Die Hauptträgheitsachsen sind gegen die Achsen der Wölbung verdreht.",
+        "Die übliche Erklärung steht in der Literatur: Die Hauptträgheitsachsen der Massenverteilung "
+        "sind ein wenig gegen die Achsen der Wölbung verdreht. Hier übertrieben dargestellt.",
+        clock,
+        1.0,
+        bild="Zwei gegeneinander verdrehte Achsen rechts über der Seitenansicht.",
+    )
+    clip.say(
+        "Dadurch koppeln Wippen und Drehen.",
+        "Wegen dieser Verdrehung sind das Wippen und die Drehung um die senkrechte Achse gekoppelt. "
+        "In der bevorzugten Richtung klingt das Wippen ab. In der anderen Richtung wird es angefacht "
+        "und entzieht der Drehung ihren Drehimpuls, bis sich die Richtung umkehrt.",
+        clock,
+        1.0,
+        minimum=8.0,
+        bild="Körper dreht weiter, Achsenpaar bleibt sichtbar.",
+    )
+    clip.end()

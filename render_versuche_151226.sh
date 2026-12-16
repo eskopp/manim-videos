@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Separate, stumme MP4-Dateien; keine Langfassung.
+# Separate, stumme MP4-Dateien (je etwa 3 Minuten) und je eine Markdown-Datei mit dem Sprechtext.
 set -euo pipefail
 cd "$(dirname "$0")"
 PYTHON="${PYTHON:-$HOME/.local/share/pipx/venvs/manim/bin/python}"
@@ -21,6 +21,11 @@ scene_names=$("$PYTHON" -c 'from exphys1_versuche_151226 import SCENE_NAMES; pri
 [[ -n "$scene_names" ]]
 mapfile -t SCENES <<< "$scene_names"
 mkdir -p "$OUT" "$MEDIA"
+echo "== Prüfe Szenen und schreibe die Sprechtexte"
+"$PYTHON" tools/check_versuche.py --sprechtexte "$OUT" > "$MEDIA/check.log" 2>&1 || {
+    grep -E '^(V[0-9]|    |Summe|Traceback)' "$MEDIA/check.log" >&2 || true; echo "FEHLER: Prüfung fehlgeschlagen ($MEDIA/check.log)" >&2; exit 1;
+}
+grep -E '^(V[0-9]|Summe)' "$MEDIA/check.log"
 for scene in "${SCENES[@]}"; do
     echo "== Rendere $scene"
     # Work around Manim closure hashing of NumPy Cython functions on Python 3.14.
@@ -36,8 +41,8 @@ for scene in "${SCENES[@]}"; do
     [[ "$size" == 1920,1080 && "$rate" == 60/1 && -z "$audio" ]] || {
         echo "FEHLER: $scene: Auflösung=$size, Bildrate=$rate, Audiospur=$audio" >&2; exit 1;
     }
-    "$PYTHON" -c 'import sys; d=float(sys.argv[1]); sys.exit(0 if 0 < d <= 120 else 1)' "$duration" || {
-        echo "FEHLER: $scene dauert $duration s (maximal 120 s)" >&2; exit 1;
+    "$PYTHON" -c 'import sys; d=float(sys.argv[1]); sys.exit(0 if 0 < d <= 180 else 1)' "$duration" || {
+        echo "FEHLER: $scene dauert $duration s (maximal 180 s)" >&2; exit 1;
     }
     mv -f -- "$TMP" "$OUT/$scene.mp4"
     TMP=""

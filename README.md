@@ -117,41 +117,42 @@ Die Tests prüfen die Physik (Erhaltungsgrößen, lineare Theorie, Kegelwinkel, 
 - Bekannte Tafelfehler (M ∥ L, kräftefreier kardanischer Kreisel, Nutationsperiode der Erde, Williams-Zahlen) sind korrigiert und als Korrektur benannt.
 
 
-## Kurze Experimentvideos (15.12.2026)
+## Experimentvideos (15.12.2026)
 
-Die acht stummen Einzelclips sind das bevorzugte Format; die Langfassung bleibt optional im Code.
-Die Aufteilung folgt den dokumentierten Versuchen und der im Hörsaal gezeigten Quaderaufnahme.
-Keine Originalmedien, keine KI-Stimme, keine Musik. Die Kurzszenen verwenden die deutsche Notation
-der Vorlesung. Modellwerte sind keine experimentellen Messwerte.
+Acht stumme Einzelvideos, je etwa 3 Minuten, nur zu den tatsächlich gezeigten Versuchen. Zu jedem
+Video gibt es eine Markdown-Datei mit dem Sprechtext, den du selbst einsprichst. Es gibt keine
+KI-Stimme, keine Musik und keine Originalmedien. Die Notation ist die der Vorlesung. Modellwerte
+sind keine Messwerte.
 
-| Clip | Inhalt |
+| Video | Versuch |
 |---|---|
 | V01 | Kreisel auf der Spitze, Nutation |
 | V02 | Farbscheibe, momentane Drehachse |
-| V03 | Kardanische Aufhängung und Zusatzgewicht |
-| V04 | Fahrradrad in der Schlinge |
-| V05 | Kinderkreisel |
-| V06 | Quader, drei Hauptachsen (numerische Integration) |
-| V07 | Kreisel unter Zwang (Modell, genauer Versuchsausgang nicht gesichert) |
-| V08 | Keltisches Wackelholz (qualitative Rekonstruktion) |
+| V03 | Kardanisch aufgehängter Kreisel, Zusatzgewicht |
+| V04 | Fahrrad-Vorderrad, Hand und Schlinge |
+| V05 | Kinderkreisel, Präzession und Nutation |
+| V06 | Quader mit drei Hauptachsen (Video der Vorlesung, nachgerechnet) |
+| V07 | Kreisel unter Zwang und Kreiselkompass (Ausgang des Versuchs nicht gesichert) |
+| V08 | Keltisches Wackelholz (Schema, Erklärung aus der Literatur) |
 
-Der Magnetkreisel kam im Hörsaal nicht erfolgreich zustande und wird nicht als gelungenes
-Experiment nachgestellt. Erdpräzession, reine Kreiselkompass-Theorie und Elastizitätsmodelle
-gehören zur Langfassung, nicht zu den dokumentierten Experimentclips. Die qualitative
-Zusatz-Erklärung des Wackelholzes folgt Kondo und Nakanishi, Physical Review E 95, 062207 (2017),
-https://doi.org/10.1103/PhysRevE.95.062207 . Das Vorlesungstranskript belegt die Umkehr,
-nicht die genaue Geometrie oder Dynamik.
+Der schwebende Kreisel kam im Hörsaal nicht zustande und ist nicht dabei. Erdpräzession und
+Elastizität gehören zu keinem Versuch und stehen nur in der Langfassung des Videos.
 
-Prüfen ohne Rendern:
+Jedes Video hat vier Schritte: Aufbau, Durchführung, Beobachtung, Erklärung. Das Bild ist in feste
+Bereiche geteilt (Titel, Bühne, Seitenleiste, Bildzeile), damit sich nichts überlappt. Die
+Bildzeile ist kurz, das Gesprochene steht in der Markdown-Datei. Dort stehen die Zeitmarken je
+Abschnitt, was im Bild zu sehen ist und der Sprechtext in ruhigem Tempo.
 
-    ~/.local/share/pipx/venvs/manim/bin/python tools/check_versuche.py
+Prüfen ohne Rendern (Szenen laufen durch, Länge höchstens 3 Minuten, nichts verlässt seinen Bereich
+oder überlappt, schreibt die Sprechtexte):
 
-Alle Clips lokal rendern (der Befehl erzeugt ausschließlich die Einzelclips):
+    ~/.local/share/pipx/venvs/manim/bin/python tools/check_versuche.py --sprechtexte sprechtexte
+
+Alles rendern, Zeit messen und die Sprechtexte neben die Videos legen:
 
     cd /data/git/manim-videos && ./render_versuche_151226.sh
 
-Ausgabe: output/2026-12-15-versuche/ (eine MP4-Datei je Versuch, 1080p60, ohne Ton).
-Vor dem Rendern empfiehlt sich der obige Prüflauf. Der Befehl überprüft jede tatsächliche Videodauer (höchstens 120 Sekunden), Auflösung,
-Bildrate und fehlende Audiospur. Am Ende erscheint die gesamte Renderzeit. Manim-Animationscaching ist deaktiviert, da die Serialisierung der Simulations-Updater
-unter Manim 0.21/Python 3.14 mit einem TypeError in inspect.getclosurevars abbricht.
-LaTeX- und SVG-Zwischendateien können weiterhin wiederverwendet werden. Die einzelnen Clips werden nicht zu einer Langfassung zusammengefügt.
+Ausgabe: `output/2026-12-15-versuche/` mit je einer MP4-Datei (1080p60, ohne Ton) und einer
+Markdown-Datei. Das Skript prüft Auflösung, Bildrate, fehlende Tonspur und die Dauer und bricht bei
+jedem Fehler ab. Manim-Caching ist aus, weil das Hashen der Simulations-Updater unter Python 3.14
+mit einem TypeError abbricht.

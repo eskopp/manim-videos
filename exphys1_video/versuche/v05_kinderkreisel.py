@@ -1,51 +1,166 @@
-"""Kinderkreisel: geneigte Achse, Präzession und zusätzliche Nutation."""
 from manim import *
+
 from exphys1_video.physics import heavy_top
-from exphys1_video.scenes.s07_kinderkreisel import TOP, OMEGA3, LEVER_VIS
+from exphys1_video.scenes.s07_kinderkreisel import LEVER_VIS, OMEGA3, TOP
 from exphys1_video.theme import *
 from exphys1_video.three_d import *
-from exphys1_video.versuche.frame import Steps, beat
+from exphys1_video.versuche.frame import Clip, stage_view
+
+DOWN_G = np.array([0.0, 0.0, -1.0])
+THETA0 = np.radians(45)
 
 
 def play(scene):
-    setup(scene, 66, -38, zoom=0.85)
-    say = Say(scene, fixed=True)
-    head = heading("Der Kinderkreisel", "Rekonstruktion: Präzession und Nutation")
-    hud_in(scene, head)
-    steps = Steps(scene, head, fixed=True)
-    scene.add(floor_grid(3.0, 1.0, EDGE, -0.02))
-    steps.go(0)
+    stage_view(scene, 66, -38, 0.95)
+    clip = Clip(scene, "Der Kinderkreisel", "Präzession und Nutation zusammen", True)
+    scene.add(floor_grid(1.6, 0.8, EDGE, -0.02))
     body = Rig(top_body(2.4, 0.9, LEVER_VIS))
-    theta = np.pi / 4
-    rate = heavy_top.slow_precession_rate(TOP, OMEGA3, theta)
-    state = {"run": heavy_top.simulate(TOP, OMEGA3, theta, rate, 16.0)}
-    clock = Playback(16.0)
-    clock.bind(body, lambda m, t: m.pose(heavy_top.euler_matrix(*state["run"].at(t))))
-    scene.play(FadeIn(body), Create(DashedLine(ORIGIN, OUT * 3, color=MUTED)))
-    beat(scene, say, "Der Auflagepunkt liegt unter dem Massenmittelpunkt. Die Figurenachse ist um α gegen die Vertikale geneigt.")
-    steps.go(1)
-    def axis():
+    tip = Dot3D(ORIGIN, radius=0.08, color=C_NOTE)
+    steady_rate = heavy_top.slow_precession_rate(TOP, OMEGA3, THETA0)
+    runs = {
+        "steady": heavy_top.simulate(TOP, OMEGA3, THETA0, steady_rate, 50.0),
+        "nutating": heavy_top.simulate(
+            TOP, OMEGA3, THETA0, steady_rate, 120.0, dt=1 / 240, thetadot0=0.9
+        ),
+    }
+    state = {"run": runs["steady"]}
+    clock = Playback(50.0)
+
+    def axis_now():
         return heavy_top.euler_matrix(*state["run"].at(clock.now()))[:, 2]
+
     def com():
-        return axis() * LEVER_VIS
-    scene.add(vector_at(lambda: ORIGIN, com, C_R),
-              vector_at(com, lambda: -OUT, C_G),
-              vector_at(lambda: ORIGIN, lambda: np.cross(com(), -OUT), C_M),
-              vector_at(lambda: ORIGIN, lambda: axis() * 2.6, C_L, width=9))
-    hud_in(scene, legend([(C_R, "r"), (C_G, "m g"), (C_M, "M"), (C_L, "L")], 22)
-           .to_corner(UR, buff=0.5).shift(DOWN * 0.8))
-    beat(scene, say, "Der schnell drehende Kreisel präzediert um die Vertikale.", clock, minimum=8)
-    steps.go(2)
-    ring = ring3(OUT * 2.6 * np.cos(theta), OUT, 2.6 * np.sin(theta), C_L, 3)
-    scene.play(Create(ring))
-    beat(scene, say, "Die Spitze des Drehimpulsvektors beschreibt näherungsweise einen Kreis mit Radius L sin α.", clock)
-    steps.go(3)
-    law = VGroup(formula(r"M=mgr\sin\alpha", C_M, 0.8),
-                 formula(r"\omega_P\simeq\frac{M}{I\omega\sin\alpha}=\frac{mgr}{I\omega}", C_WP, 0.75)).arrange(DOWN, buff=0.2)
-    hud_in(scene, law.to_corner(DL, buff=0.45).shift(UP * 1.6))
-    beat(scene, say, "Bei langsamer Präzession und geneigter Achse kürzt sich der Winkelfaktor. Die Näherung setzt ω_P ≪ ω und sin α ≠ 0 voraus.")
-    scene.play(FadeOut(ring))
-    state["run"] = heavy_top.simulate(TOP, OMEGA3, theta, 0.0, 16.0)
+        return axis_now() * LEVER_VIS
+
+    clock.bind(body, lambda m, t: m.pose(heavy_top.euler_matrix(*state["run"].at(t))))
+
+    clip.step(0)
+    scene.play(FadeIn(body), FadeIn(tip))
+    vertical = DashedLine(ORIGIN, OUT * 2.6, color=MUTED)
+    scene.play(Create(vertical))
+    clip.side(legend([(C_NOTE, "Spitze, Auflagepunkt"), (MUTED, "Senkrechte")], 20))
+    clip.say(
+        "Ein Kinderkreisel steht mit der Spitze auf dem Tisch.",
+        "Ein Kinderkreisel steht mit der Spitze auf dem Tisch. Seine Figurenachse ist gegen die "
+        "Senkrechte, die gestrichelte Linie, um den Winkel α geneigt.",
+        bild="Kreisel schräg auf der Spitze, gestrichelte Senkrechte.",
+    )
+    clip.say(
+        "Der Massenmittelpunkt liegt über der Spitze: ein schwerer Kreisel.",
+        "Anders als beim ersten Versuch liegt der Massenmittelpunkt nicht in der Spitze, sondern "
+        "darüber, im Abstand r. Die Gewichtskraft m g erzeugt deshalb ein Drehmoment um den "
+        "Auflagepunkt.",
+        bild="Unverändert.",
+    )
+
+    r_arrow = vector_at(lambda: ORIGIN, com, C_R, 1.0, 6)
+    g_arrow = vector_at(com, lambda: DOWN_G * 1.0, C_G, 1.0, 6)
+    m_arrow = vector_at(lambda: ORIGIN, lambda: np.cross(com(), DOWN_G) * 1.0, C_M, 1.0, 7)
+    l_arrow = vector_at(lambda: ORIGIN, lambda: axis_now() * 2.4, C_L, 1.0, 9)
+    dl_arrow = vector_at(
+        lambda: axis_now() * 2.4, lambda: np.cross(com(), DOWN_G) * 0.8, C_DL, 1.0, 7
+    )
+    scene.add(r_arrow, g_arrow, m_arrow, l_arrow, dl_arrow)
+    clip.side(
+        legend([(C_R, "r"), (C_G, "m g"), (C_M, "M = r × m g"), (C_L, "L"), (C_DL, "dL")], 20)
+    )
+
+    clip.step(1)
+    clip.say(
+        "Der Kreisel dreht schnell und wird losgelassen.",
+        "Der Kreisel wird schnell angedreht und losgelassen. Er dreht um seine Figurenachse, und der "
+        "Drehimpuls L zeigt entlang dieser Achse. Die Gewichtskraft zieht am Massenmittelpunkt, M zeigt "
+        "waagerecht.",
+        clock,
+        1.0,
+        bild="Pfeile r, m g, M waagerecht, L entlang der Achse.",
+    )
+
+    clip.step(2)
+    clip.say(
+        "Der Kreisel fällt nicht. Die Achse wandert auf einem Kegel: Präzession.",
+        "Der Kreisel fällt nicht um. Seine Achse wandert auf einem Kegel um die Senkrechte. Das ist "
+        "die Präzession. Der Winkel α zur Senkrechten bleibt dabei gleich.",
+        clock,
+        1.0,
+        bild="Die Achse läuft auf einem Kegel um die gestrichelte Senkrechte.",
+    )
+
+    clip.step(1)
+    state["run"] = runs["nutating"]
+    clock.duration = 120.0
     clock.rewind()
-    beat(scene, say, "Zusätzliche Nutation: Ohne passend eingestellte Anfangsbewegung nickt die Achse zusätzlich. Beide Bewegungen überlagern sich.", clock, minimum=12)
-    scene.play(FadeOut(*scene.mobjects))
+    samples = [
+        heavy_top.euler_matrix(*runs["nutating"].at(t))[:, 2] * 2.4
+        for t in np.arange(0.0, 120.0, 1 / 30)
+    ]
+    trace = path_so_far(samples, clock, 1 / 30, C_FIG, 3, 10.0)
+    scene.add(trace)
+    clip.say(
+        "Der Dozent stößt die Achse an.",
+        "Jetzt stößt der Dozent die Achse an. Dadurch kommt zur gleichmäßigen Präzession eine Nickbewegung "
+        "dazu.",
+        clock,
+        1.0,
+        bild="Die grüne Spur zeigt, wie die Achsenspitze läuft.",
+    )
+
+    clip.step(2)
+    clip.say(
+        "Präzession und Nutation zusammen: die allgemeine Bewegung.",
+        "Die Achse nickt auf und ab, während sie gleichzeitig um die Senkrechte wandert. Präzession "
+        "und Nutation zusammen sind die allgemeine Bewegung eines schweren Kreisels. Je nachdem, wo das "
+        "Gewicht liegt, überwiegt die Präzession.",
+        clock,
+        1.0,
+        bild="Die Spur zeigt Schleifen oder Wellen um die Kegelbahn.",
+    )
+
+    clip.say(
+        "Der Anstoß passt nicht zur gleichmäßigen Präzession: Die Achse schwingt.",
+        "Warum nickt die Achse? Der Anstoß gibt ihr eine Anfangsbewegung, die nicht zur gleichmäßigen "
+        "Präzession passt. Deshalb schwingt sie um ihre mittlere Bahn. Das ist die Nutation.",
+        clock,
+        1.0,
+        bild="Die Spur schwingt um die Kegelbahn.",
+    )
+
+    clip.step(3)
+    clip.side(formula("\\omega_P=\\frac{m\\,g\\,r}{I\\,\\omega}", TEXT, 0.9, {"\\omega_P": C_WP}))
+    clip.side(sans("Näherung für schnelle Drehung", 20, MUTED))
+    clip.say(
+        "M ist senkrecht zu L, dL zeigt seitlich: L dreht um die Senkrechte.",
+        "Warum? Das Drehmoment M steht senkrecht auf L. Die Änderung dL zeigt deshalb seitlich, und L "
+        "wandert um die Senkrechte, ohne seinen Betrag zu ändern. Das ist die Präzession.",
+        clock,
+        1.0,
+        bild="Pfeil dL steht waagerecht an der Spitze von L.",
+    )
+    clip.say(
+        "Der Winkel α kürzt sich: ω_P hängt nicht von α ab.",
+        "Bei geneigter Achse ist das Drehmoment M gleich m g r mal sinus α. Die Änderung von L ist "
+        "L mal sinus α mal dφ. Der Faktor sinus α kürzt sich. In dieser Näherung hängt die "
+        "Präzessionsfrequenz nicht vom Neigungswinkel ab.",
+        clock,
+        1.0,
+        bild="Formel für ω_P in der Seitenleiste.",
+    )
+    clip.say(
+        "Gleiche Physik wie beim Fahrradrad.",
+        "Das ist dieselbe Physik wie beim Fahrrad-Vorderrad. Dort hält die Hand oder die Schlinge die "
+        "Achse, hier steht die Spitze auf dem Tisch. In beiden Fällen erzeugt die Gewichtskraft ein "
+        "Drehmoment senkrecht zu L.",
+        clock,
+        1.0,
+        bild="Der Kreisel präzediert weiter.",
+    )
+    clip.say(
+        "Gilt nur bei schneller Eigenrotation.",
+        "Die Formel gilt nur, wenn der Kreisel viel schneller dreht, als er präzediert. Dreht er "
+        "langsamer, wird die Bewegung unregelmäßig, und der Kreisel kippt schließlich um.",
+        clock,
+        1.0,
+        minimum=16.0,
+        bild="Der Kreisel bewegt sich weiter.",
+    )
+    clip.end()
