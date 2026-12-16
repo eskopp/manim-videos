@@ -1,7 +1,7 @@
 from manim import *
 
 from exphys1_video.physics import heavy_top
-from exphys1_video.scenes.s05_kardanisch import (
+from exphys1_video.bausteine.kardanisch import (
     LEVER_FAR,
     LEVER_NEAR,
     N0,

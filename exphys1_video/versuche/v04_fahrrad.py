@@ -1,7 +1,7 @@
 from manim import *
 
 from exphys1_video.physics import heavy_top
-from exphys1_video.scenes.s06_fahrrad import LEVER, OMEGA3, WHEEL, wheel_body
+from exphys1_video.bausteine.fahrrad import LEVER, OMEGA3, WHEEL, wheel_body
 from exphys1_video.theme import *
 from exphys1_video.three_d import *
 from exphys1_video.versuche.frame import Clip, stage_view

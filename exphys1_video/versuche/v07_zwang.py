@@ -1,7 +1,7 @@
 from manim import *
 
 from exphys1_video.physics import constrained_gyro
-from exphys1_video.scenes.s09_zwang import (
+from exphys1_video.bausteine.zwang import (
     C_AXIS_B,
     GYRO,
     PHI0,

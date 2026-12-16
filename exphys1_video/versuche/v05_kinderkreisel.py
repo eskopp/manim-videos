@@ -1,7 +1,7 @@
 from manim import *
 
 from exphys1_video.physics import heavy_top
-from exphys1_video.scenes.s07_kinderkreisel import LEVER_VIS, OMEGA3, TOP
+from exphys1_video.bausteine.kinderkreisel import LEVER_VIS, OMEGA3, TOP
 from exphys1_video.theme import *
 from exphys1_video.three_d import *
 from exphys1_video.versuche.frame import Clip, stage_view

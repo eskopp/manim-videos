@@ -1,6 +1,6 @@
 from manim import *
 
-from exphys1_video.scenes.s08a_quader import COLORS, INERTIA, KICK, SPIN, cuboid_rig
+from exphys1_video.bausteine.quader import COLORS, INERTIA, KICK, SPIN, cuboid_rig
 from exphys1_video.theme import *
 from exphys1_video.three_d import *
 from exphys1_video.versuche.frame import Clip, stage_view

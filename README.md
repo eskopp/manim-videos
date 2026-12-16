@@ -72,50 +72,7 @@ Alles stammt aus dem JavaCrypt-Repository (3.1.1) oder aus echten Läufen:
 Formatiert mit `black .` (Zeilenlänge 100, siehe `pyproject.toml`).
 
 
-# Lernvideo Experimentalphysik 1, 15.12.2026
-
-Kreisel, Stabilität freier Drehachsen, Kreisel unter Zwang, Erde als Kreisel und Elastizität, zur Vorlesung Experimentalphysik 1 (TU Ilmenau). Alles ist mit Manim gezeichnet und gerechnet: keine Originalbilder, kein Ton, keine Musik.
-
-## Rendern (ein Befehl)
-
-```bash
-cd /data/git/manim-videos && ./render_exphys1.sh
-```
-
-Das Skript rendert alle Szenen in 1920x1080 mit 60 FPS, fügt sie in Reihenfolge ohne Tonspur zusammen (`output/exphys1_151226.mp4`), prüft Größe, Bildrate und fehlenden Ton und gibt am Ende die Gesamtzeit aus. Bei jedem Fehler bricht es mit Fehlerstatus ab. Eine einzelne Szene: `manim -r 1920,1080 --fps 60 exphys1_151226.py S02FreierKreisel`.
-
-## Aufbau
-
-| Szene | Inhalt |
-|---|---|
-| S00 bis S01 | Titel, Zeichensprache, Drehimpuls und Drehmoment, drei Bewegungen |
-| S02 bis S04 | Freier Kreisel mit Nutation, Farbscheibe, schwebender Kreisel (nicht gezeigt) |
-| S05 bis S07 | Kardanischer Kreisel, Fahrrad-Vorderrad, Kinderkreisel |
-| S08a bis S08c | Quader, Stabilitätsanalyse mit A, B, C, Polhodien |
-| S09 bis S10 | Kreisel unter Zwang, Kreiselkompass |
-| S11 | Erde als Kreisel |
-| S12 | Elastizität |
-| S13 bis S14 | Wackelholz (nicht erklärt), Zusammenfassung |
-
-Code: `exphys1_video/physics/` (Simulationen mit numpy), `exphys1_video/scenes/` (eine Datei je Abschnitt, Funktion `play(scene)`), `theme.py` (Farben, Textbausteine), `three_d.py` (3D-Bausteine), `exphys1_151226.py` (Szenenliste `SCENES`).
-
-## Prüfen ohne Rendern
-
-```bash
-PY=~/.local/share/pipx/venvs/manim/bin/python
-$PY -m unittest discover -s tests
-$PY tools/check_exphys1.py
-```
-
-Die Tests prüfen die Physik (Erhaltungsgrößen, lineare Theorie, Kegelwinkel, Williams-Werte der Präzession, Elastizitätsbeziehungen) und das Projekt (Szenenliste, Render-Skript). `check_exphys1.py` baut alle Szenen ohne Bild und meldet Fehler, Objekte außerhalb des Bildes und die Länge je Szene.
-
-## Grenzen
-
-- Die Szenen wurden nicht gerendert. Läufe zur Laufzeit (3D-Details, Updater) sind ungeprüft, bis du das Video renderst.
-- Druckluftantrieb beim Versuch unter Zwang ist nicht belegt und wird als "nicht gesichert" gekennzeichnet. Der schwebende Kreisel und das Wackelholz werden nicht erklärt.
-- Eigene Modelle (Dissipation, Zwangskreisel-Gleichung, schematische σ-ε-Kurve, übertriebene Nutation) sind im Bild als Modell markiert.
-- Bekannte Tafelfehler (M ∥ L, kräftefreier kardanischer Kreisel, Nutationsperiode der Erde, Williams-Zahlen) sind korrigiert und als Korrektur benannt.
-
+# Experimentalphysik 1, 15.12.2026
 
 ## Experimentvideos (15.12.2026)
 
@@ -136,7 +93,7 @@ sind keine Messwerte.
 | V08 | Keltisches Wackelholz (Schema, Erklärung aus der Literatur) |
 
 Der schwebende Kreisel kam im Hörsaal nicht zustande und ist nicht dabei. Erdpräzession und
-Elastizität gehören zu keinem Versuch und stehen nur in der Langfassung des Videos.
+Elastizität gehören zu keinem Versuch und sind deshalb nicht Teil dieser Videos.
 
 Jedes Video hat vier Schritte: Aufbau, Durchführung, Beobachtung, Erklärung. Das Bild ist in feste
 Bereiche geteilt (Titel, Bühne, Seitenleiste, Bildzeile), damit sich nichts überlappt. Die
