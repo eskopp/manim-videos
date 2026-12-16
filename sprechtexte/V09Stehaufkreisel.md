@@ -2,7 +2,7 @@
 
 *Aus der Kugelseite wird die Stielseite*
 
-Videolänge: 2:27 min. Sprechtext: 293 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:13 min.
+Videolänge: 2:35 min. Sprechtext: 312 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:21 min.
 
 Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so lang, dass er in den Abschnitt passt. Sprich ihn ruhig und mach vor jedem neuen Abschnitt eine kleine Pause.
 
@@ -48,6 +48,11 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **2:12**  Im Bild: Der Kreisel dreht auf dem Stiel weiter.
 
-> Die Energie für das Anheben des Schwerpunkts kommt aus der Drehbewegung. Der Kreisel muss deshalb schnell genug drehen. Ohne Reibung, etwa auf sehr glatter Fläche, richtet er sich nicht auf.
+> Die Energie für das Anheben des Schwerpunkts kommt aus der Drehbewegung. Die Reibung liefert diese Energie nicht, sie wandelt sogar einen Teil in Wärme um. Die gesamte mechanische Energie sinkt, nur die Lageenergie des Schwerpunkts steigt. Ohne Reibung, etwa auf sehr glatter Fläche, richtet sich der Kreisel nicht auf.
+
+## Quellen
+
+- R. J. Cohen: The tippe top revisited, Am. J. Phys. 45, 12 (1977), https://doi.org/10.1119/1.10926
+- Ebenfeld, Scheck: A new analysis of the tippe top: Asymptotic states and Liapunov stability, https://arxiv.org/abs/chao-dyn/9501008
 
 <!-- V09Stehaufkreisel -->

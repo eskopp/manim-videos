@@ -136,8 +136,9 @@ def play(scene):
     )
     clip.say(
         "Ein roter Punkt auf A zeigt zur Plattformachse: ein Kompass.",
-        "Hätte A oben einen roten Punkt, würde er immer zur Plattformachse zeigen. Auf der Erde zeigt "
-        "er zum geographischen Nordpol, und man hat einen Kompass gebaut: den Kreiselkompass.",
+        "Hätte A oben einen roten Punkt, würde er zur Plattformachse zeigen. Denkt man sich die Erde als "
+        "Plattform und führt die Achse A in der Waagerechten, stellt sie sich in Nord-Süd-Richtung ein. "
+        "Entscheidend ist der waagerechte Anteil der Erddrehung. Das ist das Prinzip des Kreiselkompasses.",
         clock,
         1.0,
         bild="Unverändert.",

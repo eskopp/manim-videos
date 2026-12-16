@@ -2,7 +2,7 @@
 
 *Gefesselter Kreisel auf der drehenden Plattform*
 
-Videolänge: 2:44 min. Sprechtext: 330 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:30 min.
+Videolänge: 2:52 min. Sprechtext: 347 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:37 min.
 
 Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so lang, dass er in den Abschnitt passt. Sprich ihn ruhig und mach vor jedem neuen Abschnitt eine kleine Pause.
 
@@ -42,15 +42,15 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **1:52**  Im Bild: Unverändert.
 
-> Hätte A oben einen roten Punkt, würde er immer zur Plattformachse zeigen. Auf der Erde zeigt er zum geographischen Nordpol, und man hat einen Kompass gebaut: den Kreiselkompass.
+> Hätte A oben einen roten Punkt, würde er zur Plattformachse zeigen. Denkt man sich die Erde als Plattform und führt die Achse A in der Waagerechten, stellt sie sich in Nord-Süd-Richtung ein. Entscheidend ist der waagerechte Anteil der Erddrehung. Das ist das Prinzip des Kreiselkompasses.
 
 ## Erklärung
 
-**2:07**  Im Bild: Pfeile ω, M und der Anteil M∥ längs B.
+**2:15**  Im Bild: Pfeile ω, M und der Anteil M∥ längs B.
 
 > Warum? Damit L mit der Plattform mitdreht, wäre das Drehmoment M gleich ω kreuz L nötig, mit ω der Plattform. Die Lager liefern aber nur den Anteil senkrecht zu B.
 
-**2:22**  Im Bild: Der grüne Anteil M∥ schrumpft auf null.
+**2:29**  Im Bild: Der grüne Anteil M∥ schrumpft auf null.
 
 > Der Anteil M parallel zu B kann kein Lager liefern. Er fehlt, und L bleibt gegenüber der Plattform zurück und schwenkt um B. In der Endlage liegen ω, L und B in einer Ebene, M parallel ist null, und die Drehung um B ist zu Ende.
 

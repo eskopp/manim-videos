@@ -33,8 +33,7 @@ def play(scene):
     clip.say(
         "Die Figurenachse ist die Symmetrieachse des Kreisels.",
         "Die grüne Linie ist die Figurenachse, die Symmetrieachse des Kreisels. Der Kreisel ist also "
-        "näherungsweise drehmomentfrei gelagert. Man kann ihn schräg stellen, ohne dass er umkippt, "
-        "solange die Spitze in der Mulde bleibt.",
+        "näherungsweise drehmomentfrei gelagert.",
         bild="Unverändert, der Kreisel steht noch.",
     )
 
@@ -102,7 +101,8 @@ def play(scene):
     clip.say(
         "Auch ω läuft auf einem Kegel um L.",
         "Auch die Winkelgeschwindigkeit ω steht nicht still. Der gelbe Pfeil läuft auf einem zweiten, "
-        "kleineren Kegel um den Drehimpuls herum. Nur L selbst bleibt fest im Raum.",
+        "Kegel um den Drehimpuls herum, bei diesem Kreisel mit einem kleineren Öffnungswinkel. Nur L "
+        "selbst bleibt fest im Raum.",
         run.playback,
         SLOW,
         bild="Gelber Kegel um L, auf dem ω läuft.",
@@ -139,7 +139,8 @@ def play(scene):
         "Nutation braucht kein Drehmoment, Präzession schon.",
         "Weil L im Raum fest bleibt, läuft die Figurenachse auf dem grünen Kegel um L herum. Merke: "
         "Die Nutation braucht kein Drehmoment, es genügt, dass die Drehung nicht genau um die "
-        "Figurenachse erfolgt. Präzession gibt es nur mit Drehmoment.",
+        "Figurenachse erfolgt. Die Präzession um die Senkrechte durch die Schwerkraft braucht dagegen "
+        "ein Drehmoment. Manche Bücher nennen die drehmomentfreie Bewegung reguläre Präzession.",
         run.playback,
         SLOW,
         bild="Kegel und Spur laufen weiter.",

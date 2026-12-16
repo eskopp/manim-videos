@@ -2,7 +2,7 @@
 
 *Es dreht sich nur in eine Richtung richtig*
 
-Videolänge: 2:28 min. Sprechtext: 282 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:08 min.
+Videolänge: 2:39 min. Sprechtext: 306 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:19 min.
 
 Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so lang, dass er in den Abschnitt passt. Sprich ihn ruhig und mach vor jedem neuen Abschnitt eine kleine Pause.
 
@@ -28,7 +28,7 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **0:55**  Im Bild: Der Pfeil wechselt die Richtung, der Körper dreht andersherum.
 
-> Jetzt dreht er das Wackelholz in die andere Richtung. Der Pfeil zeigt jetzt entgegen der vorigen Drehrichtung.
+> Jetzt dreht man das Wackelholz in die andere Richtung. Der Pfeil zeigt jetzt entgegen der vorigen Drehrichtung.
 
 ## Beobachtung
 
@@ -56,6 +56,10 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **2:08**  Im Bild: Körper dreht weiter, Achsenpaar bleibt sichtbar.
 
-> Wegen dieser Verdrehung sind das Wippen und die Drehung um die senkrechte Achse gekoppelt. In der bevorzugten Richtung klingt das Wippen ab. In der anderen Richtung wird es angefacht und entzieht der Drehung ihren Drehimpuls, bis sich die Richtung umkehrt.
+> Wegen dieser Verdrehung sind das Wippen und die Drehung um die senkrechte Achse gekoppelt. Den Drehimpuls um die senkrechte Achse ändern dabei die Kontaktkräfte an der Unterlage. In der bevorzugten Richtung klingt das Wippen ab. In der anderen Richtung wird es angefacht und entzieht der Drehung ihren Drehimpuls, bis sich die Richtung umkehrt. Je nach Bauform kehren manche Wackelhölzer ihre Richtung auch mehrfach um.
+
+## Quellen
+
+- Kondo, Nakanishi: Rattleback dynamics and its reversal time of rotation, Phys. Rev. E 95, 062207 (2017), https://doi.org/10.1103/PhysRevE.95.062207
 
 <!-- V08Wackelholz -->

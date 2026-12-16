@@ -2,7 +2,7 @@
 
 *Berechnet aus den Eulerschen Gleichungen*
 
-Videolänge: 2:52 min. Sprechtext: 326 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:28 min.
+Videolänge: 2:53 min. Sprechtext: 327 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:28 min.
 
 Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so lang, dass er in den Abschnitt passt. Sprich ihn ruhig und mach vor jedem neuen Abschnitt eine kleine Pause.
 
@@ -10,60 +10,60 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **0:02**  Im Bild: Quader mit rosa a-Achse, grüner b-Achse, blauer c-Achse.
 
-> Ein Quader hat drei Hauptachsen, senkrecht aufeinander, parallel zu den Kanten. Sie heißen a, b und c, und es gilt I_a kleiner I_b kleiner I_c.
+> Ein Quader hat drei Hauptachsen, parallel zu den Kanten. Sie heißen a, b und c, und es gilt I_a kleiner I_b kleiner I_c.
 
-**0:14**  Im Bild: Unverändert.
+**0:13**  Im Bild: Unverändert.
 
 > Man versetzt den Quader nacheinander um jede der drei Achsen in Drehung und lässt ihn dann frei fliegen, ohne Drehmoment. Wir rechnen dieselbe Bewegung aus den Eulerschen Gleichungen nach.
 
 ## Durchführung
 
-**0:29**  Im Bild: Quader dreht um die a-Achse, Graph der ω-Komponenten.
+**0:28**  Im Bild: Quader dreht um die a-Achse, Graph der ω-Komponenten.
 
-> Im ersten Lauf dreht der Quader fast genau um die a-Achse, die lange Kante. Das ist die Achse mit dem kleinsten Trägheitsmoment. Die Drehung ist nicht perfekt, es gibt eine kleine Störung.
+> Im ersten Lauf dreht der Quader fast um die a-Achse, die lange Kante mit dem kleinsten Trägheitsmoment. Es gibt eine kleine Störung.
 
 ## Beobachtung
 
-**0:45**  Im Bild: Gelber Pfeil ω, blauer Pfeil L, Kurven.
+**0:39**  Im Bild: Gelber Pfeil ω, blauer Pfeil L, Kurven.
 
-> Beobachtung: Die Drehung bleibt ruhig. ω_b und ω_c bleiben klein und schwingen nur leicht hin und her. Die Achse mit dem kleinsten Trägheitsmoment ist stabil.
+> Beobachtung: Die Drehung bleibt ruhig. ω_b und ω_c bleiben klein und schwingen nur leicht. Die Achse mit dem kleinsten Trägheitsmoment ist stabil.
 
 ## Durchführung
 
-**1:01**  Im Bild: Quader dreht um die c-Achse, Graph der ω-Komponenten.
+**0:54**  Im Bild: Quader dreht um die c-Achse, Graph der ω-Komponenten.
 
-> Im zweiten Lauf dreht der Quader fast genau um die c-Achse, die kürzeste Kante. Hier ist das Trägheitsmoment am größten. Wieder gibt es nur eine kleine Störung.
+> Im zweiten Lauf dreht der Quader fast um die c-Achse, die kurze Kante mit dem größten Trägheitsmoment. Wieder gibt es eine kleine Störung.
 
 ## Beobachtung
 
-**1:14**  Im Bild: Gelber Pfeil ω, blauer Pfeil L, Kurven.
+**1:05**  Im Bild: Gelber Pfeil ω, blauer Pfeil L, Kurven.
 
-> Beobachtung: Auch hier bleibt die Drehung ruhig. Die kleinen Komponenten schwingen, aber sie wachsen nicht. Die Achse mit dem größten Trägheitsmoment ist ebenfalls stabil.
+> Beobachtung: Auch hier bleibt die Drehung ruhig. Die kleinen Komponenten wachsen nicht. Die Achse mit dem größten Trägheitsmoment ist ebenfalls stabil.
 
 ## Durchführung
 
-**1:29**  Im Bild: Quader dreht um die b-Achse, Graph der ω-Komponenten.
+**1:19**  Im Bild: Quader dreht um die b-Achse, Graph der ω-Komponenten.
 
-> Im dritten Lauf dreht der Quader fast genau um die b-Achse, die mittlere Kante. Das Trägheitsmoment liegt zwischen den beiden anderen. Auch hier gibt es nur eine kleine Störung.
+> Im dritten Lauf dreht der Quader fast um die b-Achse, die mittlere Kante mit dem mittleren Trägheitsmoment. Auch hier gibt es eine kleine Störung.
 
 ## Beobachtung
 
-**1:44**  Im Bild: Gelber Pfeil ω, blauer Pfeil L, Kurven.
+**1:31**  Im Bild: Gelber Pfeil ω, blauer Pfeil L, Kurven.
 
-> Beobachtung: Die Drehung hält nicht. Aus der kleinen Störung wird schnell eine große, und der Quader schlägt um. Die Achse mit dem mittleren Trägheitsmoment ist instabil.
+> Beobachtung: Die kleine Störung wächst schnell, und der Quader schlägt um. Die Achse mit dem mittleren Trägheitsmoment ist instabil.
 
 ## Erklärung
 
-**2:00**  Im Bild: Seitenleiste mit A, B, C.
+**1:44**  Im Bild: Seitenleiste mit A, B, C.
 
-> Warum? Aus den Eulerschen Gleichungen mit den Abkürzungen A, B und C, alle kleiner oder gleich null, folgt für kleine Störungen: Bei a und c schwingen sie nur hin und her.
+> Warum? Wir benutzen drei Abkürzungen: A ist I_b minus I_c durch I_a, B ist I_a minus I_c durch I_b, und C ist I_a minus I_b durch I_c. Wegen I_a kleiner I_b kleiner I_c sind alle drei kleiner oder gleich null. Für kleine Störungen folgt: Bei a und c schwingen sie nur hin und her.
 
-**2:15**  Im Bild: Unverändert.
+**2:10**  Im Bild: Unverändert.
 
-> Bei der mittleren Achse b steht in der Gleichung ein Minuszeichen. Dort wächst die Störung zunächst exponentiell. Das gilt aber nur am Anfang: Der ideale Quader schlägt immer wieder um, er bleibt nicht dauerhaft auf der a-Achse.
+> Bei der mittleren Achse b hat die Gleichung für die Störung ein Minuszeichen, mit A mal C größer null. Dort wächst die Störung zunächst exponentiell. Das gilt aber nur am Anfang: Der ideale Quader schlägt immer wieder um, er bleibt nicht dauerhaft auf der a-Achse.
 
-**2:32**  Im Bild: Unverändert.
+**2:31**  Im Bild: Unverändert.
 
-> Ein realer Körper verliert durch Reibung Energie, während der Drehimpuls erhalten bleibt. Er endet dann bei der Drehung um die Achse mit dem größten Trägheitsmoment. Merke: Stabil sind die Achsen mit dem kleinsten und dem größten Trägheitsmoment, instabil ist die mittlere.
+> Ein realer Körper verliert durch innere Reibung Energie. Ohne äußeres Drehmoment bleibt dabei der Drehimpuls erhalten. Er endet dann bei der Drehung um die Achse mit dem größten Trägheitsmoment. Merke: Stabil sind die Achsen mit dem kleinsten und dem größten Trägheitsmoment, instabil ist die mittlere.
 
 <!-- V06Quader -->

@@ -10,37 +10,35 @@ INITIAL = {"a": [SPIN, KICK, 0.0], "b": [KICK, SPIN, 0.0], "c": [KICK, 0.0, SPIN
 INTRO = {
     "a": (
         "Erster Lauf: Drehung fast um die a-Achse, kleinstes Trägheitsmoment.",
-        "Im ersten Lauf dreht der Quader fast genau um die a-Achse, die lange Kante. Das ist die Achse "
-        "mit dem kleinsten Trägheitsmoment. Die Drehung ist nicht perfekt, es gibt eine kleine "
-        "Störung.",
+        "Im ersten Lauf dreht der Quader fast um die a-Achse, die lange Kante mit dem kleinsten "
+        "Trägheitsmoment. Es gibt eine kleine Störung.",
     ),
     "c": (
         "Zweiter Lauf: Drehung fast um die c-Achse, größtes Trägheitsmoment.",
-        "Im zweiten Lauf dreht der Quader fast genau um die c-Achse, die kürzeste Kante. Hier ist das "
-        "Trägheitsmoment am größten. Wieder gibt es nur eine kleine Störung.",
+        "Im zweiten Lauf dreht der Quader fast um die c-Achse, die kurze Kante mit dem größten "
+        "Trägheitsmoment. Wieder gibt es eine kleine Störung.",
     ),
     "b": (
         "Dritter Lauf: Drehung fast um die b-Achse, mittleres Trägheitsmoment.",
-        "Im dritten Lauf dreht der Quader fast genau um die b-Achse, die mittlere Kante. Das "
-        "Trägheitsmoment liegt zwischen den beiden anderen. Auch hier gibt es nur eine kleine "
-        "Störung.",
+        "Im dritten Lauf dreht der Quader fast um die b-Achse, die mittlere Kante mit dem mittleren "
+        "Trägheitsmoment. Auch hier gibt es eine kleine Störung.",
     ),
 }
 VERDICT = {
     "a": (
         "Die Drehung bleibt ruhig, die Störung klein.",
-        "Beobachtung: Die Drehung bleibt ruhig. ω_b und ω_c bleiben klein und schwingen nur leicht hin "
-        "und her. Die Achse mit dem kleinsten Trägheitsmoment ist stabil.",
+        "Beobachtung: Die Drehung bleibt ruhig. ω_b und ω_c bleiben klein und schwingen nur leicht. Die "
+        "Achse mit dem kleinsten Trägheitsmoment ist stabil.",
     ),
     "c": (
         "Auch hier bleibt die Drehung ruhig.",
-        "Beobachtung: Auch hier bleibt die Drehung ruhig. Die kleinen Komponenten schwingen, aber sie "
-        "wachsen nicht. Die Achse mit dem größten Trägheitsmoment ist ebenfalls stabil.",
+        "Beobachtung: Auch hier bleibt die Drehung ruhig. Die kleinen Komponenten wachsen nicht. Die "
+        "Achse mit dem größten Trägheitsmoment ist ebenfalls stabil.",
     ),
     "b": (
         "Die Drehung hält nicht: Der Quader schlägt um.",
-        "Beobachtung: Die Drehung hält nicht. Aus der kleinen Störung wird schnell eine große, und der "
-        "Quader schlägt um. Die Achse mit dem mittleren Trägheitsmoment ist instabil.",
+        "Beobachtung: Die kleine Störung wächst schnell, und der Quader schlägt um. Die Achse mit dem "
+        "mittleren Trägheitsmoment ist instabil.",
     ),
 }
 
@@ -100,8 +98,8 @@ def play(scene):
     clip.say(
         "Ein Quader hat drei Hauptachsen a, b und c.",
         "Ein Quader hat drei "
-        "Hauptachsen, senkrecht aufeinander, parallel zu den Kanten. Sie heißen a, b und c, und es gilt "
-        "I_a kleiner I_b kleiner I_c.",
+        "Hauptachsen, parallel zu den Kanten. Sie heißen a, b und c, und es gilt I_a kleiner I_b "
+        "kleiner I_c.",
         bild="Quader mit rosa a-Achse, grüner b-Achse, blauer c-Achse.",
     )
     clip.say(
@@ -155,20 +153,22 @@ def play(scene):
     )
     clip.say(
         "Die Eulerschen Gleichungen mit A, B, C erklären den Unterschied.",
-        "Warum? Aus den Eulerschen Gleichungen mit den Abkürzungen A, B und C, alle kleiner oder gleich "
-        "null, folgt für kleine Störungen: Bei a und c schwingen sie nur hin und her.",
+        "Warum? Wir benutzen drei Abkürzungen: A ist I_b minus I_c durch I_a, B ist I_a minus I_c durch "
+        "I_b, und C ist I_a minus I_b durch I_c. Wegen I_a kleiner I_b kleiner I_c sind alle drei "
+        "kleiner oder gleich null. Für kleine Störungen folgt: Bei a und c schwingen sie nur hin und her.",
         bild="Seitenleiste mit A, B, C.",
     )
     clip.say(
         "Um die mittlere Achse wächst die Störung exponentiell.",
-        "Bei der mittleren Achse b steht in der Gleichung ein Minuszeichen. Dort wächst die Störung "
-        "zunächst exponentiell. Das gilt aber nur am Anfang: Der ideale Quader schlägt immer wieder "
-        "um, er bleibt nicht dauerhaft auf der a-Achse.",
+        "Bei der mittleren Achse b hat die Gleichung für die Störung ein Minuszeichen, mit A mal C "
+        "größer null. Dort wächst die Störung zunächst exponentiell. Das gilt aber nur am Anfang: Der "
+        "ideale Quader schlägt immer wieder um, er bleibt nicht dauerhaft auf der a-Achse.",
         bild="Unverändert.",
     )
     clip.say(
         "Reale Körper verlieren Energie und enden bei der Achse mit größtem I.",
-        "Ein realer Körper verliert durch Reibung Energie, während der Drehimpuls erhalten bleibt. Er "
+        "Ein realer Körper verliert durch innere Reibung Energie. Ohne äußeres Drehmoment bleibt dabei "
+        "der Drehimpuls erhalten. Er "
         "endet dann bei der Drehung um die Achse mit dem größten Trägheitsmoment. Merke: Stabil sind "
         "die Achsen mit dem kleinsten und dem größten Trägheitsmoment, instabil ist die mittlere.",
         bild="Unverändert.",

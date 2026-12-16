@@ -100,8 +100,8 @@ def play(scene):
     clip.say(
         "Drehmomentfrei, aber nicht kräftefrei: Die Kräfte heben sich auf.",
         "Genau genommen ist der Kreisel drehmomentfrei, aber nicht kräftefrei. "
-        "Schwerkraft und Lagerkräfte wirken weiter. Sie heben sich auf, und sie haben keinen "
-        "Hebelarm um den Massenmittelpunkt.",
+        "Schwerkraft und Lagerkräfte wirken weiter. Solange der Massenmittelpunkt ruht, heben sie sich "
+        "auf, und sie haben keinen Hebelarm um den Massenmittelpunkt.",
         free,
         1.0,
         bild="Unverändert.",
@@ -212,9 +212,9 @@ def play(scene):
     )
     clip.say(
         "Die Schwerkraft am Hebelarm erzeugt M. M steht senkrecht auf L.",
-        "Warum? Die Schwerkraft am Hebelarm r erzeugt das Drehmoment M gleich r kreuz m g. Es steht "
-        "senkrecht auf L und ändert L nur in der Richtung, nicht im Betrag. Deshalb weicht die Achse "
-        "seitlich aus.",
+        "Warum? Die Schwerkraft am Hebelarm r erzeugt das Drehmoment M gleich r kreuz m g. Bei schneller "
+        "Drehung liegt L fast entlang der Achse, also entlang r. Dann steht M senkrecht auf L und ändert "
+        "L nur in der Richtung, nicht im Betrag. Deshalb weicht die Achse seitlich aus.",
         heavy,
         1.0,
         bild="Pfeile r, m g, M und L, Formel für ω_P in der Seitenleiste.",

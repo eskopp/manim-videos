@@ -11,6 +11,10 @@ GROUND = -2.0
 CENTER_X = -3.6
 START_TILT = 8.0
 RAMP_START, RAMP_LENGTH, END = 12.0, 34.0, 110.0
+SOURCES = [
+    "R. J. Cohen: The tippe top revisited, Am. J. Phys. 45, 12 (1977), https://doi.org/10.1119/1.10926",
+    "Ebenfeld, Scheck: A new analysis of the tippe top: Asymptotic states and Liapunov stability, https://arxiv.org/abs/chao-dyn/9501008",
+]
 
 
 def smooth(x):
@@ -181,9 +185,10 @@ def play(scene):
     )
     clip.say(
         "Die Energie kommt aus der Drehung. Ohne Reibung klappt es nicht.",
-        "Die Energie für das Anheben des Schwerpunkts kommt aus der Drehbewegung. Der Kreisel muss "
-        "deshalb schnell genug drehen. Ohne Reibung, etwa auf sehr glatter Fläche, richtet er sich "
-        "nicht auf.",
+        "Die Energie für das Anheben des Schwerpunkts kommt aus der Drehbewegung. Die Reibung liefert "
+        "diese Energie nicht, sie wandelt sogar einen Teil in Wärme um. Die gesamte mechanische "
+        "Energie sinkt, nur die Lageenergie des Schwerpunkts steigt. Ohne Reibung, etwa auf sehr "
+        "glatter Fläche, richtet sich der Kreisel nicht auf.",
         clock,
         1.0,
         minimum=8.0,

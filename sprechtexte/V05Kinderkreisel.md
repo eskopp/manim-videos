@@ -2,7 +2,7 @@
 
 *Präzession und Nutation zusammen*
 
-Videolänge: 2:39 min. Sprechtext: 308 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:20 min.
+Videolänge: 2:48 min. Sprechtext: 336 Wörter, bei ruhigem Tempo (etwa 130 Wörter pro Minute) rund 2:32 min.
 
 Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so lang, dass er in den Abschnitt passt. Sprich ihn ruhig und mach vor jedem neuen Abschnitt eine kleine Pause.
 
@@ -48,18 +48,18 @@ Die Zeitmarke steht am Anfang jedes Abschnitts im Video. Der Sprechtext ist so l
 
 **1:33**  Im Bild: Pfeil dL steht waagerecht an der Spitze von L.
 
-> Warum? Das Drehmoment M steht senkrecht auf L. Die Änderung dL zeigt deshalb seitlich, und L wandert um die Senkrechte, ohne seinen Betrag zu ändern. Das ist die Präzession.
+> Warum? Bei schneller Drehung liegt L fast entlang der Figurenachse. Dann steht das Drehmoment M senkrecht auf L, die Änderung dL zeigt seitlich, und L wandert um die Senkrechte, ohne seinen Betrag zu ändern. Das ist die gleichmäßige Präzession.
 
-**1:47**  Im Bild: Formel für ω_P in der Seitenleiste.
+**1:51**  Im Bild: Formel für ω_P in der Seitenleiste.
 
 > Bei geneigter Achse ist das Drehmoment M gleich m g r mal sinus α. Die Änderung von L ist L mal sinus α mal dφ. Der Faktor sinus α kürzt sich. In dieser Näherung hängt die Präzessionsfrequenz nicht vom Neigungswinkel ab.
 
-**2:06**  Im Bild: Der Kreisel präzediert weiter.
+**2:11**  Im Bild: Der Kreisel präzediert weiter.
 
 > Das ist dieselbe Physik wie beim Fahrrad-Vorderrad. Dort hält die Hand oder die Schlinge die Achse, hier steht die Spitze auf dem Tisch. In beiden Fällen erzeugt die Gewichtskraft ein Drehmoment senkrecht zu L.
 
-**2:22**  Im Bild: Der Kreisel bewegt sich weiter.
+**2:27**  Im Bild: Der Kreisel bewegt sich weiter.
 
-> Die Formel gilt nur, wenn der Kreisel viel schneller dreht, als er präzediert. Dreht er langsamer, wird die Bewegung unregelmäßig, und der Kreisel kippt schließlich um.
+> Die Formel gilt nur für die langsame, gleichmäßige Präzession eines Kreisels, der viel schneller dreht, als er präzediert. Dabei ist I das Trägheitsmoment um die Figurenachse und ω die Eigenrotation. Bei langsamer Drehung gilt die Näherung nicht mehr, und der Kreisel kippt schließlich um.
 
 <!-- V05Kinderkreisel -->

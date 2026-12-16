@@ -54,8 +54,8 @@ def play(scene):
     clip.side(legend([(C_R, "r  Hebelarm"), (C_G, "m g  Gewichtskraft"), (C_M, "M = r × m g")], 20))
     clip.say(
         "Erster Versuch: Das ruhende Rad wird losgelassen und fällt.",
-        "Zuerst lässt man das ruhende Rad los. Es hat keinen Drehimpuls, der sich dem Drehmoment "
-        "widersetzt, und kippt nach unten, wie ein Pendel.",
+        "Zuerst lässt man das ruhende Rad los. Es hat keinen Drehimpuls, also dreht die Schwerkraft es "
+        "einfach nach unten, wie ein Pendel.",
         clock,
         0.5,
         bild="Das Rad kippt nach unten, Pfeile r, m g und M.",
@@ -112,15 +112,17 @@ def play(scene):
     )
     clip.say(
         "M steht senkrecht auf L: dL zeigt seitlich, L dreht sich weg.",
-        "Warum? Das Drehmoment M ist r kreuz m g. Es steht senkrecht auf der Rotorachse und auf der "
-        "Gewichtskraft. Weil dL gleich M dt ist, zeigt die Änderung von L seitlich, nicht nach unten.",
+        "Warum? Das Drehmoment M ist r kreuz m g. Es steht senkrecht auf der Radachse und auf der "
+        "Gewichtskraft. Weil dL gleich M dt ist, zeigt die Änderung von L seitlich, nicht nach unten. "
+        "Dabei ist L der Drehimpuls des Rades, ungefähr entlang der Achse.",
         clock,
         1.0,
         bild="Orangefarbener Pfeil dL steht waagerecht, senkrecht zu L.",
     )
     clip.say(
         "Schneller drehen heißt langsamer präzedieren.",
-        "Für schnelle Drehung und waagerechte Achse ist die Präzessionsfrequenz M durch I ω. Je "
+        "Für schnelle Drehung und waagerechte Achse ist die Präzessionskreisfrequenz ω_P gleich M durch "
+        "I ω. Dabei ist I das Trägheitsmoment um die Achse und ω die Kreisfrequenz der Drehung. Je "
         "schneller das Rad dreht, desto größer ist L und desto langsamer präzediert es. Das gilt nur, "
         "wenn die Präzession viel langsamer ist als die Drehung.",
         clock,
@@ -128,10 +130,11 @@ def play(scene):
         bild="Formel für ω_P in der Seitenleiste.",
     )
     clip.say(
-        "Beispiel mit Modellzahlen: ω_P etwa 1,6 pro Sekunde.",
+        "Beispiel mit Modellzahlen: ω_P etwa 1,6 rad/s.",
         "Ein Rechenbeispiel mit Modellzahlen: Masse 3 Kilogramm, Hebelarm 0,2 "
         "Meter, Trägheitsmoment 0,12 Kilogramm mal Quadratmeter und 5 Umdrehungen pro Sekunde. Dann "
-        "ist ω_P etwa 1,6 pro Sekunde, ein Umlauf dauert rund 4 Sekunden.",
+        "ist die Kreisfrequenz ω_P etwa 1,6 Radiant pro Sekunde. Ein Umlauf der Achse dauert dann rund "
+        "4 Sekunden.",
         clock,
         1.0,
         bild="Das Rad kreist einmal in etwa 4 Sekunden.",

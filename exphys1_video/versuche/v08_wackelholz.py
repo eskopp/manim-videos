@@ -11,6 +11,9 @@ SPEED = 1.5
 REVERSE_AT = 46.0
 END = 90.0
 MISALIGNMENT = np.radians(12)
+SOURCES = [
+    "Kondo, Nakanishi: Rattleback dynamics and its reversal time of rotation, Phys. Rev. E 95, 062207 (2017), https://doi.org/10.1103/PhysRevE.95.062207",
+]
 
 
 def sigmoid(x):
@@ -124,8 +127,8 @@ def play(scene):
     )
     clock.clock.set_value(22.0)
     clip.say(
-        "Dann dreht er es in die andere Richtung.",
-        "Jetzt dreht er das Wackelholz in die andere Richtung. Der Pfeil zeigt jetzt entgegen der "
+        "Dann dreht man es in die andere Richtung.",
+        "Jetzt dreht man das Wackelholz in die andere Richtung. Der Pfeil zeigt jetzt entgegen der "
         "vorigen Drehrichtung.",
         clock,
         1.0,
@@ -188,8 +191,10 @@ def play(scene):
     clip.say(
         "Dadurch koppeln Wippen und Drehen.",
         "Wegen dieser Verdrehung sind das Wippen und die Drehung um die senkrechte Achse gekoppelt. "
-        "In der bevorzugten Richtung klingt das Wippen ab. In der anderen Richtung wird es angefacht "
-        "und entzieht der Drehung ihren Drehimpuls, bis sich die Richtung umkehrt.",
+        "Den Drehimpuls um die senkrechte Achse ändern dabei die Kontaktkräfte an der Unterlage. In der "
+        "bevorzugten Richtung klingt das Wippen ab. In der anderen Richtung wird es angefacht und "
+        "entzieht der Drehung ihren Drehimpuls, bis sich die Richtung umkehrt. Je nach Bauform kehren "
+        "manche Wackelhölzer ihre Richtung auch mehrfach um.",
         clock,
         1.0,
         minimum=8.0,

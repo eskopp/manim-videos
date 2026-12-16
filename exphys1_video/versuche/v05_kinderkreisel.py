@@ -130,8 +130,9 @@ def play(scene):
     clip.side(sans("Näherung für schnelle Drehung", 20, MUTED))
     clip.say(
         "M ist senkrecht zu L, dL zeigt seitlich: L dreht um die Senkrechte.",
-        "Warum? Das Drehmoment M steht senkrecht auf L. Die Änderung dL zeigt deshalb seitlich, und L "
-        "wandert um die Senkrechte, ohne seinen Betrag zu ändern. Das ist die Präzession.",
+        "Warum? Bei schneller Drehung liegt L fast entlang der Figurenachse. Dann steht das Drehmoment M "
+        "senkrecht auf L, die Änderung dL zeigt seitlich, und L wandert um die Senkrechte, ohne seinen "
+        "Betrag zu ändern. Das ist die gleichmäßige Präzession.",
         clock,
         1.0,
         bild="Pfeil dL steht waagerecht an der Spitze von L.",
@@ -156,8 +157,10 @@ def play(scene):
     )
     clip.say(
         "Gilt nur bei schneller Eigenrotation.",
-        "Die Formel gilt nur, wenn der Kreisel viel schneller dreht, als er präzediert. Dreht er "
-        "langsamer, wird die Bewegung unregelmäßig, und der Kreisel kippt schließlich um.",
+        "Die Formel gilt nur für die langsame, gleichmäßige Präzession eines Kreisels, der viel schneller "
+        "dreht, als er präzediert. Dabei ist I das Trägheitsmoment um die Figurenachse und ω die "
+        "Eigenrotation. Bei langsamer Drehung gilt die Näherung nicht mehr, und der Kreisel kippt "
+        "schließlich um.",
         clock,
         1.0,
         minimum=16.0,

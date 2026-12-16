@@ -178,7 +178,7 @@ def clock(seconds):
     return f"{int(seconds // 60)}:{int(seconds % 60):02d}"
 
 
-def write_markdown(path, name, scene):
+def write_markdown(path, name, scene, sources=()):
     title, subtitle = scene.clip_title
     words = sum(len(item["speak"].split()) for item in scene.clip_log)
     lines = [
@@ -200,6 +200,8 @@ def write_markdown(path, name, scene):
             lines += ["", f"## {current}"]
         lines += ["", f"**{clock(item['t'])}**  Im Bild: {item['bild'] or item['caption']}", ""]
         lines += [f"> {item['speak']}"]
+    if sources:
+        lines += ["", "## Quellen", ""] + [f"- {item}" for item in sources]
     lines += ["", f"<!-- {name} -->", ""]
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -234,7 +236,12 @@ def main():
             print("    ", problem)
         if args.sprechtexte:
             args.sprechtexte.mkdir(parents=True, exist_ok=True)
-            write_markdown(args.sprechtexte / f"{cls.__name__}.md", cls.__name__, scene)
+            write_markdown(
+                args.sprechtexte / f"{cls.__name__}.md",
+                cls.__name__,
+                scene,
+                getattr(cls.section, "SOURCES", ()),
+            )
     print(f"Summe: {total / 60:.1f} min")
     return int(failed)
 
