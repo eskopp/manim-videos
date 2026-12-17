@@ -114,3 +114,37 @@ Ausgabe: `output/2026-12-15-versuche/` mit je einer MP4-Datei (1080p60, ohne Ton
 Markdown-Datei. Das Skript prüft Auflösung, Bildrate, fehlende Tonspur und die Dauer und bricht bei
 jedem Fehler ab. Manim-Caching ist aus, weil das Hashen der Simulations-Updater unter Python 3.14
 mit einem TypeError abbricht.
+
+## Claus-Video (Entwicklungsstand, nur im Branch `todo`)
+
+Erklärvideo **Der Claus-Prozess, Schwefel aus Schwefelwasserstoff**, rund 4:38 Minuten, 1920 x 1080, 60 FPS, ohne Ton. Ich spreche den Text später selbst ein. Es sind keine Bilder, Fotos oder Videos von außen enthalten, alles ist mit Manim gezeichnet.
+
+| Datei | Inhalt |
+|---|---|
+| `claus_prozess.py` | Szene `ClausProzess`, setzt die sechs Abschnitte zusammen |
+| `claus_video/timing.py` | **Alle Zeiten an einem Ort**: Abschnittsenden und Einsatz jedes Absatzes. Überschreibbar mit `audio/claus_timing.json` |
+| `claus_video/s1_problem.py` bis `s6_fazit.py` | Die Abschnitte: Problem, Stufe 1, Stufe 2, Oxidationszahlen, Anlage, Zusammenfassung |
+| `claus_video/chem.py` | Reaktionsgleichungen als Zahlen, Moleküle mit echten Bindungswinkeln, S8-Ring, Gasströme, Geräte |
+| `sprechtexte/claus_prozess.md` | Sprechtext mit Zeitmarken, Regieanweisungen getrennt, Quellen und Grenzen |
+| `tools/check_claus.py` | Prüfung ohne Rendern |
+| `tests/test_claus.py` | Tests für Bilanzen, Oxidationszahlen, Geometrie, Zeiten, Sprechtext, Szenen |
+| `render_claus.sh`, `mux_claus.sh` | Rendern mit Zeitmessung, Ton einfügen |
+
+Prüfen ohne Rendern:
+
+    ~/.local/share/pipx/venvs/manim/bin/python tools/check_claus.py
+    ~/.local/share/pipx/venvs/manim/bin/python -m unittest tests.test_claus
+
+Rendern (dauert eine Weile, zeigt am Ende die Gesamtzeit):
+
+    cd /data/git/manim-videos && git checkout todo && ./render_claus.sh
+
+Ergebnis: `output/claus/ClausProzess.mp4`. Danach den Ton einfügen (Bild wird nicht neu kodiert, optional mit Versatz in Sekunden):
+
+    ./mux_claus.sh meine_aufnahme.wav
+    ./mux_claus.sh meine_aufnahme.wav 0.5
+
+Ergebnis: `output/claus/ClausProzess_mit_Ton.mp4`.
+
+Das Video bleibt im Branch `todo`, bis es gerendert und angesehen wurde. Stand der Prüfung: programmiert und ohne Rendern geprüft, **nicht gerendert und nicht angesehen**.
+
