@@ -1,185 +1,166 @@
 # Der Claus-Prozess – Schwefel aus Schwefelwasserstoff
 
-Sprechtext zum Manim-Video `claus_prozess.py`. Länge des Videos: 4:38 min.
+Sprechtext zum Manim-Video `claus_prozess.py`, ein Chemievideo über die Reaktionen. Länge des Videos: 4:34 min.
 
 Gesprochen wird nur, was in den Zitatblöcken (`>`) steht. Kursive Zeilen mit „Regie“ sagen, was im Bild passiert, sie werden nicht vorgelesen. Formeln sind so ausgeschrieben, wie man sie spricht: „H zwei S“ für H₂S, „S O zwei“ für SO₂, „S acht“ für S₈.
 
 Zeitmarken: Jede Marke gibt an, wann der Absatz im Video beginnen soll. Das Tempo ist mit etwa 2,15 Wörtern pro Sekunde geplant, dazu kommt eine Pause von einer Sekunde zwischen den Absätzen und Zeit am Ende jedes Abschnitts für die Animation. Sprich ruhig und atme an den Absatzgrenzen.
 
-Passt deine Aufnahme zeitlich nicht, trage die tatsächlichen Einsätze in `audio/claus_timing.json` ein (zum Beispiel `{"stufe1.ofen": 45.2, "stufe1": 84.0}`). Die Namen stehen hinter jeder Zeitmarke. Ein Schlüssel ohne Punkt ändert das Ende des Abschnitts. Danach `tools/check_claus.py` laufen lassen, es meldet Animationen, die dem Text hinterherlaufen.
+Passt deine Aufnahme zeitlich nicht, trage die tatsächlichen Einsätze in `audio/claus_timing.json` ein (zum Beispiel `{"stufe1.bilanz1": 53.2, "stufe1": 98.5}`). Die Namen stehen hinter jeder Zeitmarke. Ein Schlüssel ohne Punkt ändert das Ende des Abschnitts. Danach `tools/check_claus.py` laufen lassen, es meldet Animationen, die dem Text hinterherlaufen.
 
-## Das Problem (0:00 bis 0:43)
+## Die Frage (0:00 bis 0:51)
 
-**0:01** · `problem.erdgas`
+**0:01** · `frage.thema`
 
-_Regie: Titelkarte, dann Bohrung und Gasleitung. Im Gasstrom wandern vereinzelt grüne Punkte: Schwefelwasserstoff._
+_Regie: Titelkarte, dann das gewinkelte H₂S-Molekül mit Formel und Name. Hinweis: giftig, Geruch nach faulen Eiern. Die Frage erscheint oben._
 
-> Erdgas ist ein wertvoller Energieträger. Manches Erdgas enthält aber einen giftigen Begleiter: Schwefelwasserstoff. Was fängt man damit an?
+> Schwefelwasserstoff ist ein giftiges Gas mit dem Geruch nach faulen Eiern. Er kommt in manchem Erdgas vor. Die Chemie fragt: Wie wird aus diesem Gas elementarer Schwefel?
 
-**0:10** · `problem.molekuel`
+**0:14** · `frage.molekuel`
 
-_Regie: Das Molekül H₂S groß in der Mitte, Winkel von 92 Grad, Name und Formel._
+_Regie: Der Bindungswinkel von etwa 92 Grad wird als Bogen eingezeichnet._
 
-> Schwefelwasserstoff, H zwei S, besteht aus einem Schwefelatom und zwei Wasserstoffatomen. Das Molekül ist gewinkelt.
+> Schwefelwasserstoff, H zwei S, besteht aus einem Schwefelatom und zwei Wasserstoffatomen. Das Molekül ist gewinkelt, der Winkel beträgt etwa zweiundneunzig Grad.
 
-**0:18** · `problem.giftig`
+**0:25** · `frage.ziel`
 
-_Regie: Molekül wandert nach links. Warndreieck, Balken der Konzentration: Der Geruch ist bei hoher Konzentration nicht mehr wahrnehmbar._
+_Regie: Rechts erscheint der S₈-Ring als gewellte Krone. Zwischen beiden Molekülen ein Pfeil mit Fragezeichen._
 
-> Das Gas riecht nach faulen Eiern, doch bei hoher Konzentration stumpft der Geruchssinn ab. Dann ist es besonders gefährlich. Schon kleine Mengen reizen Augen und Atemwege.
+> Elementarer Schwefel besteht aus Ringen mit acht Atomen, S acht. Aus H zwei S muss also der Wasserstoff verschwinden, und die Schwefelatome müssen sich zusammenschließen.
 
-**0:31** · `problem.waesche`
+**0:38** · `frage.idee`
 
-_Regie: Waschkolonne: Erdgas hinein, gereinigtes Erdgas oben, Säuregas seitlich mit dem Hinweis auf den Claus-Prozess._
+_Regie: Unten ein Sauerstoffmolekül, das zu Wasser wird. Hinweis: Claus-Prozess in zwei Schritten._
 
-> Man wäscht es deshalb aus dem Erdgas heraus, meist mit einer Aminlösung. Der schwefelwasserstoffreiche Rest geht in den Claus-Prozess.
+> Das gelingt mit Sauerstoff. Er nimmt dem Schwefel Elektronen ab und bindet den Wasserstoff als Wasser. Der Claus-Prozess erreicht das in zwei Schritten.
 
-## Erste Stufe: Verbrennung im Reaktionsofen (0:43 bis 1:23)
-
-**0:44** · `stufe1.ofen`
-
-_Regie: Reaktionsofen mit Flamme. Schwefelwasserstoff von links, Luft von unten, Gasgemisch nach rechts._
-
-> Im Reaktionsofen verbrennt man genau ein Drittel des Schwefelwasserstoffs mit Luft. Dabei entstehen Schwefeldioxid und Wasser.
+## Erster Schritt: Verbrennen (0:51 bis 1:37)
 
 **0:52** · `stufe1.bilanz1`
 
-_Regie: Gleichung, sechs H₂S-Moleküle, zwei davon reagieren mit drei O₂. Die Atome wandern, darunter die Bilanz je Atomsorte._
+_Regie: Gleichung. Sechs H₂S-Moleküle, zwei davon reagieren mit drei O₂. Die Atome wandern zu zwei SO₂ und zwei H₂O. Darunter die Atombilanz._
 
-> Die Gleichung lautet: H zwei S plus drei Halbe O zwei ergibt S O zwei plus H zwei O. Jedes Atom, das links steht, steht auch rechts.
+> Im ersten Schritt verbrennt ein Teil des Schwefelwasserstoffs. Die Gleichung lautet: H zwei S plus drei Halbe O zwei ergibt S O zwei plus H zwei O. Jedes Atom, das links steht, steht auch rechts.
 
-**1:06** · `stufe1.verhaeltnis`
+**1:09** · `stufe1.redox1`
 
-_Regie: Übrig bleiben vier H₂S und zwei SO₂. Sie ordnen sich zu zwei Gruppen aus zwei H₂S und einem SO₂._
+_Regie: Schwefel geht von minus zwei auf plus vier und gibt sechs Elektronen ab. Drei Sauerstoffatome nehmen sie auf, von null auf minus zwei._
 
-> Zwei Drittel des Schwefelwasserstoffs bleiben übrig. Das ist Absicht: Auf ein Molekül Schwefeldioxid kommen zwei Moleküle Schwefelwasserstoff. Dieses Verhältnis braucht die nächste Stufe, und die Luftmenge stellt es ein.
+> Dabei wird der Schwefel oxidiert, von minus zwei auf plus vier. Jedes Schwefelatom gibt sechs Elektronen ab. Der Sauerstoff nimmt sie auf: Aus null wird minus zwei.
 
-## Zweite Stufe: der katalytische Reaktor (1:23 bis 2:15)
+**1:23** · `stufe1.verhaeltnis`
 
-**1:23** · `stufe2.reaktor`
+_Regie: Nach der Verbrennung: vier H₂S und zwei SO₂, geordnet zu zwei Gruppen aus zwei H₂S und einem SO₂._
 
-_Regie: Reaktor mit Katalysatorbett aus Aluminiumoxid. Thermometer: Ofen gegen Reaktor._
+> Es verbrennt nur ein Drittel des Schwefelwasserstoffs. Zwei Drittel bleiben übrig. Auf ein Schwefeldioxid kommen dann genau zwei Schwefelwasserstoff, und dieses Verhältnis braucht der zweite Schritt.
 
-> Die zweite Stufe läuft im Reaktor an einem Katalysator, meist Aluminiumoxid. Hier ist es deutlich kühler als im Ofen, ungefähr zweihundert bis dreihundertdreißig Grad.
+## Zweiter Schritt: Komproportionierung (1:37 bis 2:22)
 
-**1:35** · `stufe2.bilanz2`
+**1:38** · `stufe2.bilanz2`
 
-_Regie: Gleichung. Drei Schwefelatome besetzen drei von acht Plätzen eines S₈-Rings, die übrigen Atome bilden zwei Wassermoleküle._
+_Regie: Gleichung. Die Atome wandern: Drei Schwefelatome besetzen drei von acht Plätzen eines S₈-Rings, der Rest wird zu zwei Wassermolekülen._
 
-> Zwei H zwei S plus S O zwei ergibt drei Achtel S acht plus zwei H zwei O. Es entsteht elementarer Schwefel, als Ring aus acht Atomen. Drei Achtel eines Rings sind drei Atome.
+> Im zweiten Schritt reagieren Schwefelwasserstoff und Schwefeldioxid miteinander: Zwei H zwei S plus S O zwei ergibt drei Achtel S acht plus zwei H zwei O. Drei Achtel eines Rings sind drei Schwefelatome.
 
-**1:52** · `stufe2.katalysator`
+**1:55** · `stufe2.katalysator`
 
-_Regie: Energiediagramm: Hürde ohne und mit Katalysator, gleicher Start und gleiches Ziel._
+_Regie: Energiediagramm mit hoher Hürde ohne und niedrigerer Hürde mit Katalysator. Hinweis: ca. 200 bis 330 Grad, Aluminiumoxid._
 
-> Der Katalysator beschleunigt die Reaktion, ohne verbraucht zu werden. Er senkt die Hürde, die die Moleküle überwinden müssen. Die Bilanz ändert er nicht.
+> Diese Stufe läuft deutlich kühler als die Verbrennung, bei ungefähr zweihundert bis dreihundertdreißig Grad. Damit die Reaktion dort schnell genug läuft, nutzt man einen Katalysator, meist Aluminiumoxid. Er senkt die Hürde und wird nicht verbraucht.
 
-**2:04** · `stufe2.mechanismus`
+**2:12** · `stufe2.mechanismus`
 
 _Regie: Kasten mit Fragezeichen zwischen Ausgangsstoffen und Produkten, Hinweis: Bilanz, kein Mechanismus._
 
 > Die Gleichung ist nur eine Bilanz. Wie die Moleküle an der Oberfläche genau reagieren, zeigt sie nicht.
 
-## Warum die Reaktion funktioniert (2:15 bis 3:10)
+## Warum die Reaktion funktioniert (2:22 bis 3:17)
 
-**2:15** · `redox.zahlen`
+**2:23** · `redox.zahlen`
 
 _Regie: Zahlenstrahl von minus zwei bis plus vier. Nacheinander H₂S bei minus zwei, SO₂ bei plus vier, S₈ bei null._
 
 > Warum läuft das ab? Schauen wir auf die Oxidationszahlen. Im Schwefelwasserstoff hat Schwefel die Zahl minus zwei, im Schwefeldioxid plus vier, im elementaren Schwefel null.
 
-**2:28** · `redox.regel`
+**2:36** · `redox.regel`
 
 _Regie: H₂S und SO₂ mit Elektronenpaaren. Die Paare wandern zum Atom, das stärker zieht._
 
 > So kommt die Zahl zustande: Das Elektronenpaar einer Bindung wird dem elektronegativeren Atom zugeordnet. Sauerstoff zieht stärker als Schwefel, Schwefel stärker als Wasserstoff.
 
-**2:40** · `redox.elektronen`
+**2:48** · `redox.elektronen`
 
-_Regie: Zwei Schwefelatome geben je zwei Elektronen ab, ein Schwefelatom nimmt vier auf. Zahlen werden zu null._
+_Regie: Zwei Schwefelatome geben je zwei Elektronen ab, ein Schwefelatom nimmt vier auf. Die Zahlen werden zu null._
 
 > Zwei Schwefelatome gehen von minus zwei auf null. Sie geben formal je zwei Elektronen ab, zusammen vier. Ein Schwefelatom geht von plus vier auf null und nimmt vier Elektronen auf.
 
-**2:55** · `redox.name`
+**3:03** · `redox.name`
 
 _Regie: Zahlenstrahl mit Pfeilen zur Mitte, dann der Begriff Komproportionierung und der Hinweis zu Oxidationszahlen._
 
 > Abgegeben gleich aufgenommen: Das ist eine Redoxreaktion. Weil dasselbe Element beide Rollen spielt, nennt man sie Komproportionierung. Oxidationszahlen sind aber nur Buchführung, keine echten Ladungen.
 
-## Die industrielle Anlage (3:10 bis 4:05)
+## Das Gleichgewicht (3:17 bis 4:02)
 
-**3:10** · `anlage.einlauf`
+**3:18** · `gleichgewicht.umkehrbar`
 
-_Regie: Fließschema: Zufuhr, Luft und Reaktionsofen. Der Rest der Anlage ist noch blass._
+_Regie: Gleichung mit Gleichgewichtspfeil. Hinreaktion und Rückreaktion gleich schnell, zwei Balken für Ausgangsstoffe und Produkte._
 
-> So sieht eine Claus-Anlage vereinfacht aus. Das Gas mit dem Schwefelwasserstoff strömt in den Reaktionsofen.
+> Die zweite Reaktion läuft nicht vollständig ab. Sie ist umkehrbar, und es stellt sich ein Gleichgewicht ein. Dann bleiben Schwefelwasserstoff und Schwefeldioxid zum Teil übrig.
 
-**3:18** · `anlage.kessel`
+**3:30** · `gleichgewicht.verschieben`
 
-_Regie: Abhitzekessel mit Dampf, Kondensator 1 mit flüssigem Schwefel. Hinweis: Schwefel entsteht schon im Ofen._
+_Regie: Schwefel wird entfernt, die Balken verschieben sich zu den Produkten. Dann sinkt die Temperatur, die Produkte wachsen weiter._
 
-> Die heißen Gase geben ihre Wärme im Abhitzekessel ab und erzeugen Dampf. Dabei kondensiert Schwefel und läuft flüssig ab. Ein großer Teil des Schwefels entsteht schon im Ofen, ungefähr zwei Drittel.
+> Das Gleichgewicht lässt sich verschieben. Nach Le Chatelier weicht das System einem Eingriff aus: Entfernt man Schwefel, bildet sich neuer. Auch eine niedrigere Temperatur hilft, denn die Reaktion gibt Wärme ab.
 
-**3:33** · `anlage.stufen`
+**3:46** · `gleichgewicht.abtrennen`
 
-_Regie: Aufheizen und Reaktor 1 und 2 mit Kondensatoren 2 und 3, dann Restgasbehandlung._
+_Regie: Kreislauf aus Reaktion, Abkühlen mit Kondensation und weiterer Reaktion. Ein Behälter füllt sich mit flüssigem Schwefel._
 
-> Dann folgen meist zwei bis drei katalytische Stufen. Jede besteht aus Aufheizen, Reaktor und Kondensator.
+> Schwefel lässt sich leicht abtrennen, denn er kondensiert zu einer Flüssigkeit. So verlässt er das Gleichgewicht, und die Reaktion läuft weiter. Wiederholt man beides mehrmals, wird fast alles umgesetzt.
 
-**3:41** · `anlage.gleichgewicht`
+## Zusammenfassung (4:02 bis 4:34)
 
-_Regie: Gleichung mit Gleichgewichtspfeil, ein Schwefelpunkt kondensiert aus._
-
-> Mehrere Stufen sind nötig, weil sich ein Gleichgewicht einstellt. Entfernt man den Schwefel durch Kondensation, kann die Reaktion weiterlaufen.
-
-**3:51** · `anlage.ausbeute`
-
-_Regie: Drei Balken: nach dem Ofen, nach den Reaktoren, mit Restgasbehandlung._
-
-> So werden neunzig bis achtundneunzig Prozent des Schwefelwasserstoffs zu Schwefel. Eine Nachbehandlung des Restgases hebt den Wert auf weit über neunundneunzig Prozent.
-
-## Zusammenfassung (4:05 bis 4:38)
-
-**4:05** · `fazit.kuerzen`
+**4:03** · `fazit.kuerzen`
 
 _Regie: Beide Gleichungen untereinander._
 
 > Fassen wir zusammen. Schwefelwasserstoff wird teilweise zu Schwefeldioxid verbrannt, und beides reagiert zu Schwefel. Das Schwefeldioxid kürzt sich heraus.
 
-**4:15** · `fazit.summe`
+**4:13** · `fazit.summe`
 
 _Regie: Die Gleichungen werden addiert, beide SO₂ werden markiert und fallen weg, die Gesamtgleichung bleibt._
 
 > Insgesamt: drei H zwei S plus drei Halbe O zwei ergibt drei Achtel S acht plus drei H zwei O.
 
-**4:25** · `fazit.schluss`
+**4:23** · `fazit.schluss`
 
-_Regie: Gesamtgleichung groß oben, darunter die drei Merksätze._
+_Regie: Gesamtgleichung groß oben, darunter drei Merksätze: Oxidation, Komproportionierung, Gleichgewicht._
 
-> Aus einem Giftgas wird ein Rohstoff: Gasreinigung und Schwefelgewinnung in einem Prozess. Den Schwefel braucht die Industrie zum Beispiel für Schwefelsäure.
+> Aus einem Giftgas wird elementarer Schwefel. Möglich machen das Oxidation, Komproportionierung und ein Gleichgewicht, das man gezielt verschiebt.
 
 ## Umfang
 
-Gesprochene Wörter: 513. Laufzeit des Videos: 4:38 min.
+Gesprochene Wörter: 514. Laufzeit des Videos: 4:34 min.
 
 ## Fachliche Quellen
 
 Gegengelesen (Volltext):
 
-- Claus process, Wikipedia, https://en.wikipedia.org/wiki/Claus_process (Stand 2026-12-17): Ofen über 850 °C (Fußnote 950 bis 1200 °C), nur ein Drittel des H₂S wird zu SO₂ umgesetzt, 60 bis 70 % des Schwefels liegen schon nach der thermischen Stufe vor, Schwefel entsteht dort als S₂, Nebenprodukte COS und CS₂, katalytische Stufen bei 315 bis 330 °C, 240 °C und 200 °C, Kondensatoren mit Austritt bei 130 bis 150 °C, Katalysator aktives Aluminiumoxid oder Titandioxid, höchstens drei katalytische Stufen, Gleichgewicht begrenzt den Umsatz, Aminwäscher als Quelle des Einsatzgases.
+- Claus process, Wikipedia, https://en.wikipedia.org/wiki/Claus_process (Stand 2026-12-17): nur ein Drittel des H₂S wird zu SO₂ umgesetzt, Ofen über 850 °C, katalytische Stufen bei 315 bis 330 °C, 240 °C und 200 °C, Katalysator aktives Aluminiumoxid oder Titandioxid, Gleichgewicht begrenzt den Umsatz, höherer Umsatz bei tieferer Temperatur, Schwefel wird kondensiert und abgetrennt, höchstens drei katalytische Stufen.
 
 Nur über Zusammenfassungen von Suchergebnissen gelesen, nicht im Volltext geprüft:
 
-- Patentschriften zum Claus-Verfahren (zum Beispiel https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8449860): Ofen mit etwa einem Drittel verbranntem H₂S, katalytische Reaktion bei etwa 200 bis 350 °C, 90 bis 98 % Ausbeute bei zwei bis drei Reaktoren, über 99,8 % mit Hydrierung und Hydrolyse des Restgases.
-- ATSDR zu Schwefelwasserstoff, https://www.atsdr.cdc.gov/toxfaqs/tfacts114.pdf und https://www.vdh.virginia.gov/environmental-health/hydrogen-sulfide/: Geruch nach faulen Eiern, Ermüdung des Geruchssinns bei hohen Konzentrationen, Reizung von Augen und Atemwegen.
-- Amine gas treating, Wikipedia, https://en.wikipedia.org/wiki/Amine_treater: Das H₂S-reiche Gas aus der Aminwäsche geht in den Claus-Prozess.
+- ATSDR zu Schwefelwasserstoff, https://www.atsdr.cdc.gov/toxfaqs/tfacts114.pdf und https://www.vdh.virginia.gov/environmental-health/hydrogen-sulfide/: Geruch nach faulen Eiern, giftig.
+- Patentschriften zum Claus-Verfahren (zum Beispiel https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8449860): katalytische Reaktion bei etwa 200 bis 350 °C, Aluminiumoxid als Katalysator.
 
-Aus dem Lehrbuchwissen und den Unterlagen der Vorlesung: Oxidationszahlen (H +1, O −2), Elektronegativitäten nach Pauling (S 2,58, H 2,20, O 3,44), Bindungswinkel (H₂S 92°, SO₂ 119,5°, H₂O 104,5°), S₈ als gewellter Ring.
+Aus dem Lehrbuchwissen und den Unterlagen der Vorlesung vom 2026-12-16: Oxidationszahlen (H +1, O −2), Elektronegativitäten nach Pauling (S 2,58, H 2,20, O 3,44), Bindungswinkel (H₂S 92°, SO₂ 119,5°, H₂O 104,5°), S₈ als gewellter Ring, Prinzip von Le Chatelier, alle Reaktionen der Folie als exotherm.
 
 ## Vereinfachungen und Grenzen
 
-- Das Fließschema ist vereinfacht. Echte Anlagen haben weitere Geräte, zum Beispiel Aufheizer mit Dampf oder Brenngas, Brenner und Regelungen.
 - Die Bilanz mit S₈ ist eine Vereinfachung. Im Schwefeldampf liegen S₂, S₆ und S₈ nebeneinander vor, im Ofen vor allem S₂.
 - Die Gleichungen sind Bilanzen. Der Reaktionsmechanismus am Katalysator wird nicht gezeigt.
-- Die Balken der Ausbeute sind Richtwerte aus der Literatur und nicht maßstabsgetreu.
+- Die Balken im Gleichgewichtsteil sind schematisch und nicht maßstäblich, es stehen keine Zahlenwerte darauf.
+- Das Video behandelt die Chemie. Die technische Anlage mit Ofen, Kessel, Kondensatoren und Restgasbehandlung kommt nicht vor, nur der Hinweis, dass man Reaktion und Abtrennung mehrmals wiederholt.
 - Ein Drittel verbrannt bezeichnet die Menge an H₂S, die zu SO₂ umgesetzt wird. Im Ofen entsteht daneben schon Schwefel.

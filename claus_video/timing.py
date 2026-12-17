@@ -4,7 +4,7 @@ Die Abschnittsgrenzen und die Einsätze jedes Absatzes im Sprechtext stehen nur 
 und die Prüfung lesen sie von hier, und `sprechtexte/claus_prozess.md` nennt dieselben Zeiten.
 
 Nach der eigenen Sprachaufnahme genügt es, die Zeiten in `audio/claus_timing.json` zu überschreiben.
-Schlüssel wie "stufe1.ofen" ändern den Einsatz eines Absatzes, Schlüssel wie "stufe1" das Ende des
+Schlüssel wie "stufe1.bilanz1" ändern den Einsatz eines Absatzes, Schlüssel wie "stufe1" das Ende des
 Abschnitts. Alles andere bleibt, wie es ist.
 """
 
@@ -14,38 +14,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 SECTION_ENDS = {
-    "problem": 43.0,
-    "stufe1": 83.0,
-    "stufe2": 135.0,
-    "redox": 190.0,
-    "anlage": 245.0,
-    "fazit": 278.0,
+    "frage": 51.0,
+    "stufe1": 97.5,
+    "stufe2": 142.5,
+    "redox": 197.0,
+    "gleichgewicht": 242.0,
+    "fazit": 274.0,
 }
 
 BEATS = {
-    "problem.erdgas": 1.0,
-    "problem.molekuel": 10.5,
-    "problem.giftig": 18.5,
-    "problem.waesche": 31.5,
-    "stufe1.ofen": 44.0,
-    "stufe1.bilanz1": 52.5,
-    "stufe1.verhaeltnis": 66.0,
-    "stufe2.reaktor": 83.5,
-    "stufe2.bilanz2": 95.5,
-    "stufe2.katalysator": 112.5,
-    "stufe2.mechanismus": 124.0,
-    "redox.zahlen": 135.5,
-    "redox.regel": 148.5,
-    "redox.elektronen": 160.0,
-    "redox.name": 175.0,
-    "anlage.einlauf": 190.5,
-    "anlage.kessel": 198.0,
-    "anlage.stufen": 213.5,
-    "anlage.gleichgewicht": 221.5,
-    "anlage.ausbeute": 231.5,
-    "fazit.kuerzen": 245.5,
-    "fazit.summe": 255.0,
-    "fazit.schluss": 265.5,
+    "frage.thema": 1.0,
+    "frage.molekuel": 14.5,
+    "frage.ziel": 25.5,
+    "frage.idee": 38.0,
+    "stufe1.bilanz1": 52.0,
+    "stufe1.redox1": 69.5,
+    "stufe1.verhaeltnis": 83.0,
+    "stufe2.bilanz2": 98.5,
+    "stufe2.katalysator": 115.0,
+    "stufe2.mechanismus": 132.0,
+    "redox.zahlen": 143.5,
+    "redox.regel": 156.0,
+    "redox.elektronen": 168.0,
+    "redox.name": 183.0,
+    "gleichgewicht.umkehrbar": 198.0,
+    "gleichgewicht.verschieben": 210.5,
+    "gleichgewicht.abtrennen": 226.0,
+    "fazit.kuerzen": 243.0,
+    "fazit.summe": 253.0,
+    "fazit.schluss": 263.0,
 }
 
 OVERRIDE_FILE = ROOT / "audio" / "claus_timing.json"

@@ -182,19 +182,12 @@ class Molecule(VGroup):
 
 
 def s8_positions(radius=1.0):
-    """Kronenform in Schrägansicht: Achteck, Atome abwechselnd höher und tiefer."""
+    """Kronenform in Schrägansicht: Atome abwechselnd über und unter der Ringebene."""
     points = []
     for i in range(8):
-        angle = 2 * np.pi * i / 8 + np.pi / 8
-        points.append(
-            np.array(
-                [
-                    radius * np.cos(angle),
-                    0.45 * radius * np.sin(angle) + 0.17 * (-1) ** i * radius,
-                    0,
-                ]
-            )
-        )
+        angle = 2 * np.pi * i / 8
+        height = 0.33 * radius * (1 if i % 2 == 0 else -1)
+        points.append(np.array([radius * np.cos(angle), 0.5 * radius * np.sin(angle) + height, 0]))
     return points
 
 
@@ -230,98 +223,3 @@ def assign_atoms(reactants, products):
     if leftover:
         raise ValueError("Atome der Ausgangsstoffe bleiben übrig")
     return pairs
-
-
-# ------------------------------------------------------------------ Gasströme und Geräte
-
-
-class Stream(VGroup):
-    """Punkte, die einer Leitung folgen. Die Farbfolge bestimmt die Mischung des Gases."""
-
-    def __init__(self, points, colors, count=None, speed=0.9, radius=0.06):
-        self.path = VMobject().set_points_as_corners([np.asarray(p, dtype=float) for p in points])
-        self.length = max(self.path.get_arc_length(), 0.1)
-        self.speed = speed
-        self.phase = 0.0
-        count = count or max(3, int(self.length / 0.45))
-        self.dots = [
-            Dot(radius=radius, color=colors[i % len(colors)], stroke_width=0) for i in range(count)
-        ]
-        super().__init__(*self.dots)
-        self._place()
-        self.add_updater(lambda mob, dt: mob.advance(dt))
-
-    def _place(self):
-        n = len(self.dots)
-        for i, dot in enumerate(self.dots):
-            dot.move_to(self.path.point_from_proportion((self.phase + i / n) % 1.0))
-
-    def advance(self, dt):
-        self.phase = (self.phase + dt * self.speed / self.length) % 1.0
-        self._place()
-
-
-def pipe(points, width=12, color=EDGE):
-    mob = VMobject().set_points_as_corners([np.asarray(p, dtype=float) for p in points])
-    mob.set_stroke(color=color, width=width).set_fill(opacity=0)
-    mob.is_pipe = True
-    return mob
-
-
-def labeled_pipe(points, colors, label=None, **stream_kwargs):
-    group = VGroup(pipe(points), Stream(points, colors, **stream_kwargs))
-    return group
-
-
-def equipment(width, height, name, color=EDGE, size=22):
-    box = RoundedRectangle(
-        corner_radius=0.15,
-        width=width,
-        height=height,
-        color=color,
-        fill_color=PANEL,
-        fill_opacity=1,
-        stroke_width=3,
-    )
-    label = sans(name, size)
-    if label.width > width - 0.2:
-        label.scale_to_fit_width(width - 0.2)
-    label.move_to(box)
-    return VGroup(box, label)
-
-
-def flame(width=1.2, height=1.2):
-    """Drei ineinanderliegende Flammenformen, zappeln über einen Updater."""
-    shapes = VGroup()
-    for scale, color in ((1.0, C_HOT), (0.7, C_SO2), (0.4, C_SULFUR)):
-        points = [
-            [-0.5, 0, 0],
-            [-0.35, 0.45, 0],
-            [-0.1, 0.55, 0],
-            [0.0, 1.0, 0],
-            [0.15, 0.6, 0],
-            [0.4, 0.5, 0],
-            [0.5, 0, 0],
-        ]
-        shape = Polygon(*points, color=color, fill_color=color, fill_opacity=0.9, stroke_width=0)
-        shape.scale_to_fit_width(width * scale)
-        shape.stretch_to_fit_height(height * scale)
-        shapes.add(shape)
-    for shape in shapes:
-        shape.align_to(shapes[0], DOWN)
-    return shapes
-
-
-def make_flicker(flame_group):
-    bottom = flame_group[0].get_bottom()
-    base = [shape.height for shape in flame_group]
-    clock = [0.0]
-
-    def update(group, dt):
-        clock[0] += dt
-        for i, shape in enumerate(group):
-            shape.stretch_to_fit_height(base[i] * (1 + 0.14 * np.sin(clock[0] * (9 + 3 * i) + i)))
-            shape.move_to(shape.get_center() + (bottom - shape.get_bottom()))
-
-    flame_group.add_updater(update)
-    return flame_group

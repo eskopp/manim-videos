@@ -6,11 +6,9 @@ from claus_video.chem import (
     STAGE2,
     Molecule,
     s8_positions,
-    Stream,
     assign_atoms,
     atom,
     equation_of,
-    pipe,
     term,
 )
 from claus_video.common import clear_all
@@ -21,63 +19,13 @@ from claus_video.timing import beat, section_end
 NAME = "stufe2"
 
 
-def reactor(tl):
-    vessel = RoundedRectangle(
-        corner_radius=0.25, width=2.6, height=4.2, color=C_COOL, fill_color=PANEL, fill_opacity=1
-    ).move_to(at(-2.6, 0.0))
-    vessel.set_stroke(width=4)
-    grains = VGroup(
-        *[
-            Dot(radius=0.09, color="#9aa3b2").move_to(at(-3.4 + 0.4 * i, -1.55 + 0.4 * j))
-            for i in range(5)
-            for j in range(4)
-        ]
-    )
-    bed = SurroundingRectangle(grains, buff=0.12, color=MUTED, stroke_width=2, corner_radius=0.05)
-    inlet = [at(-6.2, 1.5), at(-3.9, 1.5)]
-    outlet = [at(-1.3, -1.3), at(2.2, -1.3)]
-    flow_in = Stream(inlet, [C_H2S, C_H2S, C_SO2], speed=1.0)
-    flow_out = Stream(outlet, [C_SULFUR, C_H2O, C_H2O], speed=1.0)
-    name = sans("Reaktor", 28).move_to(at(-2.6, -2.55))
-    in_label = sans("Schwefelwasserstoff\nund Schwefeldioxid", 22).move_to(at(-5.0, 2.15))
-    out_label = sans("Schwefeldampf und Wasserdampf", 22).move_to(at(0.9, -0.85))
-    catalyst = VGroup(
-        sans("Katalysator:", 24, MUTED),
-        sans("Aluminiumoxid", 24),
-        tex(r"\mathrm{Al_2O_3}", TEXT, 0.8),
-    )
-    catalyst.arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to(at(-5.2, -0.5))
-    pointer = Arrow(at(-4.2, -0.9), at(-3.6, -1.1), buff=0, color=MUTED, stroke_width=3)
-    # Thermometer: Höhen im Verhältnis 850 zu 350
-    hot = Rectangle(width=0.7, height=3.0, stroke_width=0, fill_color=C_HOT, fill_opacity=1)
-    cool = Rectangle(
-        width=0.7, height=3.0 * 330 / 850, stroke_width=0, fill_color=C_COOL, fill_opacity=1
-    )
-    hot.move_to(at(3.5, -0.4))
-    cool.move_to(at(5.6, -0.4)).align_to(hot, DOWN)
-    hot_label = VGroup(sans("Ofen", 24), sans("über 850 °C", 22, C_HOT)).arrange(DOWN, buff=0.06)
-    cool_label = VGroup(sans("Reaktor", 24), sans("ca. 200 bis\n330 °C", 22, C_COOL)).arrange(
-        DOWN, buff=0.06
-    )
-    hot_label.next_to(hot, DOWN, buff=0.2)
-    cool_label.next_to(cool, DOWN, buff=0.2).align_to(hot_label, UP)
-    cooler = sans("deutlich kühler", 26, C_COOL).move_to(at(4.6, 2.0))
-
-    tl.play(FadeIn(vessel), FadeIn(grains), Create(bed), FadeIn(name), run_time=1.6)
-    tl.play(FadeIn(pipe(inlet, 10)), FadeIn(flow_in), FadeIn(in_label), run_time=1.2)
-    tl.play(FadeIn(pipe(outlet, 10)), FadeIn(flow_out), FadeIn(out_label), run_time=1.2)
-    tl.play(FadeIn(catalyst), Create(pointer), run_time=1.2)
-    tl.play(FadeIn(hot), FadeIn(cool), FadeIn(hot_label), FadeIn(cool_label), run_time=1.5)
-    tl.play(FadeIn(cooler), run_time=0.8)
-
-
 def balance(tl, label):
     eq = equation_of(STAGE2, 1.0).move_to(at(0, 2.85))
     y = -0.2
     reactants = [Molecule("H2S", 0.8).move_to(at(-5.5 + 1.2 * i, y)) for i in range(2)]
     dioxide = Molecule("SO2", 0.8).move_to(at(-2.9, y))
     arrow = Arrow(at(-1.5, y), at(-0.6, y), buff=0, color=TEXT, stroke_width=4)
-    centers = [c + at(1.9, y) for c in s8_positions(1.1)]
+    centers = [c + at(1.6, y) for c in s8_positions(1.5)]
     ghosts = VGroup(*[Circle(radius=0.24, color=MUTED, stroke_width=2).move_to(c) for c in centers])
     ghost_links = VGroup(
         *[
@@ -85,13 +33,13 @@ def balance(tl, label):
             for i in range(2, 8)
         ]
     )
-    plus = tex("+", TEXT, 0.9).move_to(at(3.75, y))
-    waters = [Molecule("H2O", 0.8).move_to(at(4.7 + 1.1 * i, y)) for i in range(2)]
+    plus = tex("+", TEXT, 0.9).move_to(at(3.95, y))
+    waters = [Molecule("H2O", 0.8).move_to(at(4.85 + 1.1 * i, y)) for i in range(2)]
     ring_name = sans("Ring aus acht Schwefelatomen (gewellte Krone)", 24, MUTED).move_to(
         at(2.2, 1.5)
     )
     three = VGroup(sans("3 von 8 Atomen", 26, C_S), tex(r"=\tfrac{3}{8}\,\mathrm{S_8}", C_S, 0.9))
-    three.arrange(RIGHT, buff=0.25).move_to(at(2.2, -1.9))
+    three.arrange(RIGHT, buff=0.25).move_to(at(1.7, -1.9))
 
     tl.play(Write(eq), run_time=1.6)
     tl.play(
@@ -164,6 +112,9 @@ def energy(tl):
     tl.play(Create(with_cat), FadeIn(yes_label), run_time=2.0)
     same = sans("Gleicher Start, gleiches Ziel: Der Katalysator ändert nur den Weg.", 26)
     same.move_to(at(0.4, -3.45))
+    cool = tag("Schritt 2: ca. 200 bis 330 °C, Katalysator Aluminiumoxid", NOTE, 22)
+    cool.move_to(at(1.8, 3.3))
+    tl.play(FadeIn(cool), run_time=0.8)
     tl.play(FadeIn(same), run_time=1.0)
 
 
@@ -195,11 +146,8 @@ def black_box(tl):
 def play(scene):
     tl = Timeline(scene, scene.time)
     clear_all(tl, run_time=0.6)
-    label = section_label("3 · Stufe 2: Katalysator")
+    label = section_label("3 · Schritt 2")
     tl.play(FadeIn(label), run_time=0.4)
-    reactor(tl)
-    tl.at(beat("stufe2.bilanz2"), "stufe2.bilanz2")
-    clear_all(tl, keep=(label,), run_time=0.8)
     balance(tl, label)
     tl.at(beat("stufe2.katalysator"), "stufe2.katalysator")
     clear_all(tl, keep=(label,), run_time=0.8)

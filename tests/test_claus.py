@@ -106,11 +106,11 @@ class GeometryTests(unittest.TestCase):
     def test_s8_ring_has_eight_atoms_in_a_crown(self):
         points = chem.s8_positions(1.0)
         self.assertEqual(len(points), 8)
-        heights = [
-            p[1] - 0.45 * np.sin(2 * np.pi * i / 8 + np.pi / 8) for i, p in enumerate(points)
-        ]
-        self.assertTrue(all(h > 0 for h in heights[::2]))
-        self.assertTrue(all(h < 0 for h in heights[1::2]))
+        heights = [p[1] - 0.5 * np.sin(2 * np.pi * i / 8) for i, p in enumerate(points)]
+        self.assertTrue(all(h > 0.3 for h in heights[::2]))
+        self.assertTrue(all(h < -0.3 for h in heights[1::2]))
+        closest = min(np.linalg.norm(a - b) for i, a in enumerate(points) for b in points[i + 1 :])
+        self.assertGreater(closest, 0.4)
 
     def test_atoms_of_products_are_taken_from_the_reactants(self):
         doubled = chem.STAGE1.scaled(2)

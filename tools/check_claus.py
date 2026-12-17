@@ -147,17 +147,6 @@ class FakeScene:
                 if isinstance(part, (Text, MathTex)) and len(part.get_family()) > 1:
                     if min(visible_opacity(p) for p in part.get_family() if len(p.points)) > 0.5:
                         texts.append(part)
-        pipes = [
-            part
-            for mob in self.mobjects
-            for part in mob.get_family()
-            if getattr(part, "is_pipe", False) and visible_opacity(part) > 0.5
-        ]
-        for text in texts:
-            for line in pipes:
-                if touches(text, line):
-                    key = f"{self.section}: {describe(text)} liegt auf einer Rohrleitung"
-                    self.overlaps.setdefault(key, self.time)
         for i, a in enumerate(texts):
             for b in texts[i + 1 :]:
                 wide = min(a.get_right()[0], b.get_right()[0]) - max(
@@ -169,19 +158,6 @@ class FakeScene:
                 if wide > 0.05 and high > 0.05:
                     key = f"{self.section}: {describe(a)} überlappt {describe(b)}"
                     self.overlaps.setdefault(key, self.time)
-
-
-def touches(text, line, margin=0.12):
-    anchors = line.get_start_anchors()
-    ends = line.get_end_anchors()
-    left, right = text.get_left()[0] - margin, text.get_right()[0] + margin
-    bottom, top = text.get_bottom()[1] - margin, text.get_top()[1] + margin
-    for a, b in zip(anchors, ends):
-        for t in np.linspace(0, 1, 40):
-            x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
-            if left <= x <= right and bottom <= y <= top:
-                return True
-    return False
 
 
 def visible_opacity(mob):

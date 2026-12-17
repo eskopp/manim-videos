@@ -4,7 +4,7 @@ from fractions import Fraction as F
 
 from manim import *
 
-from claus_video.chem import STAGE1, STAGE2, TOTAL, Equation, equation_of
+from claus_video.chem import STAGE1, STAGE2, TOTAL, Equation, equation_of, term
 from claus_video.common import clear_all
 from claus_video.theme import *
 from claus_video.timeline import Timeline
@@ -31,14 +31,26 @@ CANCEL = [3, 4, 6, 7]
 
 def bullets():
     rows = [
-        "Schwefelwasserstoff wird zu elementarem Schwefel.",
-        "Oxidation und Komproportionierung sind die Grundlagen.",
-        "Gasreinigung und Rohstoffgewinnung in einem Prozess.",
+        [("t", "Oxidation:"), ("m", "H2S"), ("t", "verbrennt teilweise zu"), ("m", "SO2")],
+        [
+            ("t", "Komproportionierung:"),
+            ("m", "H2S"),
+            ("t", "und"),
+            ("m", "SO2"),
+            ("t", "ergeben Schwefel"),
+        ],
+        [("t", "Gleichgewicht: Schwefel entfernen, die Reaktion läuft weiter")],
     ]
     items = []
-    for k, text in enumerate(rows):
-        items.append(VGroup(Dot(radius=0.1, color=C_S), sans(text, 32)).arrange(RIGHT, buff=0.3))
-    return VGroup(*items).arrange(DOWN, aligned_edge=LEFT, buff=0.5)
+    for row in rows:
+        parts = [Dot(radius=0.1, color=C_S)]
+        for kind, value in row:
+            parts.append(sans(value, 32) if kind == "t" else term(value, 1, 1.0))
+        items.append(VGroup(*parts).arrange(RIGHT, buff=0.22))
+    block = VGroup(*items).arrange(DOWN, aligned_edge=LEFT, buff=0.5)
+    if block.width > 12.0:
+        block.scale_to_fit_width(12.0)
+    return block
 
 
 def play(scene):
@@ -86,7 +98,7 @@ def play(scene):
         top_final.animate.move_to(at(0, 2.5)),
         run_time=1.2,
     )
-    points = bullets().move_to(at(-0.4, -0.6))
+    points = bullets().move_to(at(0, -0.6))
     for row in points:
         tl.play(FadeIn(row, shift=RIGHT * 0.3), run_time=1.0)
         tl.wait(1.6)
