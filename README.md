@@ -71,46 +71,6 @@ Alles stammt aus dem JavaCrypt-Repository (3.1.1) oder aus echten Läufen:
 
 Formatiert mit `black .` (Zeilenlänge 100, siehe `pyproject.toml`).
 
+## Unfertiges liegt im Branch `todo`
 
-# Experimentalphysik 1, 15.12.2026
-
-## Experimentvideos (15.12.2026)
-
-Neun stumme Einzelvideos, je etwa 3 Minuten, nur zu den tatsächlich gezeigten Versuchen. Zu jedem
-Video gibt es eine Markdown-Datei mit dem Sprechtext, den du selbst einsprichst. Es gibt keine
-KI-Stimme, keine Musik und keine Originalmedien. Die Notation ist die der Vorlesung. Modellwerte
-sind keine Messwerte.
-
-| Video | Versuch |
-|---|---|
-| V01 | Kreisel auf der Spitze, Nutation |
-| V02 | Farbscheibe, momentane Drehachse |
-| V03 | Kardanisch aufgehängter Kreisel, Zusatzgewicht |
-| V04 | Fahrrad-Vorderrad, Hand und Schlinge |
-| V05 | Kinderkreisel, Präzession und Nutation |
-| V06 | Quader mit drei Hauptachsen (Video der Vorlesung, nachgerechnet) |
-| V07 | Kreisel unter Zwang und Kreiselkompass (Ausgang des Versuchs nicht gesichert) |
-| V08 | Keltisches Wackelholz (Schema, Erklärung aus der Literatur) |
-| V09 | Stehaufkreisel (Schema mit exakter Höhe des Schwerpunkts, Erklärung aus der Literatur) |
-
-Der schwebende Kreisel kam im Hörsaal nicht zustande und ist nicht dabei. Erdpräzession und
-Elastizität gehören zu keinem Versuch und sind deshalb nicht Teil dieser Videos.
-
-Jedes Video hat vier Schritte: Aufbau, Durchführung, Beobachtung, Erklärung. Das Bild ist in feste
-Bereiche geteilt (Titel, Bühne, Seitenleiste, Bildzeile), damit sich nichts überlappt. Die
-Bildzeile ist kurz, das Gesprochene steht in der Markdown-Datei. Dort stehen die Zeitmarken je
-Abschnitt, was im Bild zu sehen ist und der Sprechtext in ruhigem Tempo.
-
-Prüfen ohne Rendern (Szenen laufen durch, Länge höchstens 3 Minuten, nichts verlässt seinen Bereich
-oder überlappt, schreibt die Sprechtexte):
-
-    ~/.local/share/pipx/venvs/manim/bin/python tools/check_versuche.py --sprechtexte sprechtexte
-
-Alles rendern, Zeit messen und die Sprechtexte neben die Videos legen:
-
-    cd /data/git/manim-videos && ./render_versuche_151226.sh
-
-Ausgabe: `output/2026-12-15-versuche/` mit je einer MP4-Datei (1080p60, ohne Ton) und einer
-Markdown-Datei. Das Skript prüft Auflösung, Bildrate, fehlende Tonspur und die Dauer und bricht bei
-jedem Fehler ab. Manim-Caching ist aus, weil das Hashen der Simulations-Updater unter Python 3.14
-mit einem TypeError abbricht.
+Die Physik-Videos zur Experimentalphysik 1 (neun Versuchsvideos V01 bis V09 mit Sprechtexten, Physik-Modulen, Tests und Renderskript) sind noch nicht gerendert und geprüft. Sie liegen im Branch `todo`, damit sie auf `main` nicht im Weg sind. Von dort aus weiterarbeiten und erst nach der Prüfung zurück nach `main` holen.
