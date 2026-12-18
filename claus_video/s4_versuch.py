@@ -146,6 +146,15 @@ def reaction(tl, sphere):
     )
     tl.play(FadeIn(left_name), *[FadeIn(d) for d in left_dots + right_dots], run_time=0.8)
     tl.play(left_run, right_run, run_time=4.0)
+    wall = ArcBetweenPoints(SPHERE + at(-0.62, 0.55), SPHERE + at(-0.5, -0.6), angle=0.6)
+    water = [Dot(radius=0.07, color=C_H2O).move_to(wall.get_start()) for _ in range(4)]
+    water_label = sans("Wasser als Katalysator", 22, C_H2O).move_to(SPHERE + at(0, 2.0))
+    tl.play(
+        FadeIn(water_label),
+        *[FadeIn(d) for d in water],
+        LaggedStart(*[MoveAlongPath(d, wall, rate_func=linear) for d in water], lag_ratio=0.3),
+        run_time=3.0,
+    )
     sulfur = [
         Dot(radius=0.07, color=C_SULFUR).move_to(SPHERE + at(0.5 * np.cos(a), 0.5 * np.sin(a) * r))
         for a, r in [(k * 2.4, 0.3 + 0.1 * (k % 4)) for k in range(14)]

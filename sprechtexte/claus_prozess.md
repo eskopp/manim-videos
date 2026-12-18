@@ -9,6 +9,8 @@ Zeitmarken: Jede Marke gibt an, wann der Absatz im Video beginnen soll. Das Temp
 Passt deine Aufnahme zeitlich nicht, trage die tatsächlichen Einsätze in `audio/claus_timing.json` ein (zum Beispiel `{"stufe1.bilanz1": 53.2, "stufe1": 98.5}`). Die Namen stehen hinter jeder Zeitmarke. Ein Schlüssel ohne Punkt ändert das Ende des Abschnitts. Danach `tools/check_claus.py` laufen lassen, es meldet Animationen, die dem Text hinterherlaufen.
 
 
+
+
 ## Die Frage (0:00 bis 0:47)
 
 **0:01** · `frage.thema`
@@ -35,7 +37,7 @@ _Regie: Unten ein Sauerstoffmolekül, das zu Wasser wird. Hinweis: Claus-Prozess
 
 > Das gelingt mit Sauerstoff. Er nimmt dem Schwefel Elektronen ab und bindet den Wasserstoff als Wasser. Der Claus-Prozess erreicht das in zwei Schritten.
 
-## Erster Schritt: Verbrennen (0:47 bis 1:32)
+## Erster Schritt: Verbrennen (0:47 bis 1:30)
 
 **0:48** · `stufe1.bilanz1`
 
@@ -53,95 +55,95 @@ _Regie: Schwefel geht von minus zwei auf plus vier und gibt sechs Elektronen ab.
 
 _Regie: Nach der Verbrennung: vier H₂S und zwei SO₂, geordnet zu zwei Gruppen aus zwei H₂S und einem SO₂._
 
-> Es verbrennt nur ein Drittel des Schwefelwasserstoffs. Zwei Drittel bleiben übrig. Auf ein Schwefeldioxid kommen dann genau zwei Schwefelwasserstoff, und dieses Verhältnis braucht der zweite Schritt.
+> Es verbrennt nur ein Drittel des Schwefelwasserstoffs. Auf ein Schwefeldioxid kommen dann genau zwei Schwefelwasserstoff, und dieses Verhältnis braucht der zweite Schritt.
 
-## Zweiter Schritt: Komproportionierung (1:32 bis 2:13)
+## Zweiter Schritt: Komproportionierung (1:30 bis 2:14)
 
-**1:33** · `stufe2.bilanz2`
+**1:31** · `stufe2.bilanz2`
 
 _Regie: Gleichung. Die Atome wandern: Drei Schwefelatome besetzen drei von acht Plätzen eines S₈-Rings, der Rest wird zu zwei Wassermolekülen._
 
 > Im zweiten Schritt reagieren Schwefelwasserstoff und Schwefeldioxid miteinander: Zwei H zwei S plus S O zwei ergibt drei Achtel S acht plus zwei H zwei O. Drei Achtel eines Rings sind drei Schwefelatome.
 
-**1:49** · `stufe2.katalysator`
+**1:47** · `stufe2.katalysator`
 
-_Regie: Energiediagramm mit hoher Hürde ohne und niedrigerer Hürde mit Katalysator. Hinweise: ca. 200 bis 330 Grad, Aluminiumoxid, Gleichung ist eine Bilanz._
+_Regie: Energiediagramm mit hoher Hürde ohne und niedrigerer Hürde mit Katalysator. Hinweise: ca. 200 bis 330 Grad, Katalysator Aluminiumoxid, im Versuch Wasser, Gleichung ist eine Bilanz._
 
-> Diese Stufe läuft deutlich kühler als die Verbrennung, bei ungefähr zweihundert bis dreihundertdreißig Grad. Damit die Reaktion dort schnell genug läuft, nutzt man einen Katalysator, meist Aluminiumoxid. Er senkt die Hürde und wird nicht verbraucht. Die Gleichung selbst ist nur eine Bilanz, den Reaktionsweg zeigt sie nicht.
+> Diese Stufe läuft deutlich kühler als die Verbrennung, bei ungefähr zweihundert bis dreihundertdreißig Grad. Damit die Reaktion dort schnell genug läuft, nutzt man einen Katalysator, in der Technik meist Aluminiumoxid, im Versuch Wasser. Er senkt die Hürde und wird nicht verbraucht. Die Gleichung selbst ist nur eine Bilanz, den Reaktionsweg zeigt sie nicht.
 
-## Der Versuch (2:13 bis 2:51)
+## Der Versuch (2:14 bis 2:54)
 
-**2:14** · `versuch.aufbau`
+**2:15** · `versuch.aufbau`
 
 _Regie: Das Foto des Versuchsaufbaus aus der Vorlesung, drei Bereiche markiert (1 links, 2 rechts, 3 Glaskugel). Daneben das Schema. Tropfen Salzsäure fallen auf Eisensulfid, darunter die Gleichung._
 
 > So sieht der zweite Schritt im Labor aus. Links und rechts steht je ein Gasentwickler. Rechts entsteht Schwefelwasserstoff: Eisensulfid reagiert mit Salzsäure, F e S plus zwei H Cl ergibt H zwei S plus F e Cl zwei.
 
-**2:32** · `versuch.reaktion`
+**2:33** · `versuch.reaktion`
 
-_Regie: Beide Gase strömen als Punkte in die Kugel, sie färbt sich gelb, gelbe Schwefelteilchen erscheinen. Darunter die Gleichung des zweiten Schritts._
+_Regie: Beide Gase strömen als Punkte in die Kugel. Blaue Wassertropfen laufen an der Kugelwand herunter, Hinweis: Wasser als Katalysator. Die Kugel färbt sich gelb, gelbe Schwefelteilchen erscheinen. Darunter die Gleichung des zweiten Schritts._
 
-> Auf der anderen Seite entsteht Schwefeldioxid. Beide Gase strömen in die Glaskugel in der Mitte und reagieren dort miteinander. Die Kugel färbt sich gelb: Schwefel entsteht.
+> Auf der anderen Seite entsteht Schwefeldioxid. Beide Gase strömen in die Glaskugel in der Mitte. Dort ist Wasser der Katalysator: Wo es an der Glaswand herunterläuft, setzt sich gelber Schwefel ab.
 
-**2:45** · `versuch.abzug`
+**2:48** · `versuch.abzug`
 
 _Regie: Hinweis: im Abzug, Schwefelwasserstoff ist giftig._
 
 > Der Aufbau steht im Abzug, denn Schwefelwasserstoff ist giftig.
 
-## Warum die Reaktion funktioniert (2:51 bis 3:44)
+## Warum die Reaktion funktioniert (2:54 bis 3:45)
 
-**2:52** · `redox.zahlen`
+**2:55** · `redox.zahlen`
 
 _Regie: Zahlenstrahl von minus zwei bis plus vier. Nacheinander H₂S bei minus zwei, SO₂ bei plus vier, S₈ bei null._
 
-> Warum läuft das ab? Schauen wir auf die Oxidationszahlen. Im Schwefelwasserstoff hat Schwefel die Zahl minus zwei, im Schwefeldioxid plus vier, im elementaren Schwefel null.
+> Schauen wir auf die Oxidationszahlen. Im Schwefelwasserstoff hat Schwefel die Zahl minus zwei, im Schwefeldioxid plus vier, im elementaren Schwefel null.
 
-**3:04** · `redox.regel`
+**3:06** · `redox.regel`
 
 _Regie: H₂S und SO₂ mit Elektronenpaaren. Die Paare wandern zum Atom, das stärker zieht._
 
 > So kommt die Zahl zustande: Das Elektronenpaar einer Bindung wird dem elektronegativeren Atom zugeordnet. Sauerstoff zieht stärker als Schwefel, Schwefel stärker als Wasserstoff.
 
-**3:16** · `redox.elektronen`
+**3:17** · `redox.elektronen`
 
 _Regie: Zwei Schwefelatome geben je zwei Elektronen ab, ein Schwefelatom nimmt vier auf. Die Zahlen werden zu null._
 
 > Zwei Schwefelatome gehen von minus zwei auf null. Sie geben formal je zwei Elektronen ab, zusammen vier. Ein Schwefelatom geht von plus vier auf null und nimmt vier Elektronen auf.
 
-**3:31** · `redox.name`
+**3:32** · `redox.name`
 
 _Regie: Zahlenstrahl mit Pfeilen zur Mitte, dann der Begriff Komproportionierung und der Hinweis zu Oxidationszahlen._
 
 > Abgegeben gleich aufgenommen: Das ist eine Redoxreaktion. Weil dasselbe Element beide Rollen spielt, nennt man sie Komproportionierung. Oxidationszahlen sind aber nur Buchführung, keine echten Ladungen.
 
-## Das Gleichgewicht (3:44 bis 4:28)
+## Das Gleichgewicht (3:45 bis 4:29)
 
-**3:45** · `gleichgewicht.umkehrbar`
+**3:46** · `gleichgewicht.umkehrbar`
 
 _Regie: Gleichung mit Gleichgewichtspfeil. Hinreaktion und Rückreaktion gleich schnell, zwei Balken für Ausgangsstoffe und Produkte._
 
 > Die zweite Reaktion läuft nicht vollständig ab. Sie ist umkehrbar, und es stellt sich ein Gleichgewicht ein. Dann bleiben Schwefelwasserstoff und Schwefeldioxid zum Teil übrig.
 
-**3:58** · `gleichgewicht.verschieben`
+**3:59** · `gleichgewicht.verschieben`
 
 _Regie: Schwefel wird entfernt, die Balken verschieben sich zu den Produkten. Dann sinkt die Temperatur, die Produkte wachsen weiter._
 
 > Das Gleichgewicht lässt sich verschieben. Nach Le Chatelier weicht das System einem Eingriff aus: Entfernt man Schwefel, bildet sich neuer. Auch eine niedrigere Temperatur hilft, denn die Reaktion gibt Wärme ab.
 
-**4:13** · `gleichgewicht.abtrennen`
+**4:14** · `gleichgewicht.abtrennen`
 
 _Regie: Kreislauf aus Reaktion, Abkühlen mit Kondensation und weiterer Reaktion. Ein Behälter füllt sich mit flüssigem Schwefel._
 
 > Schwefel lässt sich leicht abtrennen, denn er kondensiert zu einer Flüssigkeit. So verlässt er das Gleichgewicht, und die Reaktion läuft weiter. Wiederholt man beides mehrmals, wird fast alles umgesetzt.
 
-## Zusammenfassung (4:28 bis 4:59)
+## Zusammenfassung (4:29 bis 4:59)
 
-**4:29** · `fazit.kuerzen`
+**4:30** · `fazit.kuerzen`
 
 _Regie: Beide Gleichungen untereinander._
 
-> Fassen wir zusammen. Schwefelwasserstoff wird teilweise zu Schwefeldioxid verbrannt, und beides reagiert zu Schwefel. Das Schwefeldioxid kürzt sich heraus.
+> Schwefelwasserstoff wird teilweise zu Schwefeldioxid verbrannt, und beides reagiert zu Schwefel. Das Schwefeldioxid kürzt sich heraus.
 
 **4:39** · `fazit.summe`
 
@@ -180,5 +182,6 @@ Aus dem Lehrbuchwissen: Elektronegativitäten nach Pauling (S 2,58, H 2,20, O 3,
 - Das Schema rechts im Bild ist stark vereinfacht und gibt nicht jedes Teil des Aufbaus wieder, die Waschflasche fehlt.
 - Die Bilanz mit S₈ ist eine Vereinfachung. Im Schwefeldampf liegen S₂, S₆ und S₈ nebeneinander vor, im Ofen vor allem S₂.
 - Die Gleichungen sind Bilanzen. Der Reaktionsmechanismus am Katalysator wird nicht gezeigt.
+- **Katalysator im Versuch:** Dass im Versuch Wasser der Katalysator ist, steht so im stark gestörten Transkript der Vorlesung (0:42, 0:49 bis 0:51: "der Katalysator ist ein Wasser", Wasser wird "reingespült", etwas bildet sich dort, "wo das Wasser runtergelaufen ist"). Die Deutung ist nicht gesichert. In der Technik ist aktives Aluminiumoxid üblich (Wikipedia, Volltext gelesen).
 - Die Balken im Gleichgewichtsteil sind schematisch und nicht maßstäblich, es stehen keine Zahlenwerte darauf.
 - Das Video behandelt die Chemie. Die technische Anlage kommt nicht vor, nur der Hinweis, dass man Reaktion und Abtrennung mehrmals wiederholt.
