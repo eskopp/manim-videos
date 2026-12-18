@@ -56,7 +56,7 @@ def bullets():
 def play(scene):
     tl = Timeline(scene, scene.time)
     clear_all(tl, run_time=0.6)
-    label = section_label("6 · Zusammenfassung")
+    label = section_label("7 · Zusammenfassung")
     tl.play(FadeIn(label), run_time=0.4)
 
     first = equation_of(STAGE1, 0.95).move_to(at(0, 2.6))

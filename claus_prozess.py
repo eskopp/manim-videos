@@ -7,12 +7,28 @@ Direkt:
 
 from manim import Scene
 
-from claus_video import s1_frage, s2_stufe1, s3_stufe2, s4_redox, s5_gleichgewicht, s6_fazit
+from claus_video import (
+    s1_frage,
+    s2_stufe1,
+    s3_stufe2,
+    s4_versuch,
+    s5_redox,
+    s6_gleichgewicht,
+    s7_fazit,
+)
 from claus_video.theme import BG
 
 SECTIONS = [
     (module.NAME, module)
-    for module in (s1_frage, s2_stufe1, s3_stufe2, s4_redox, s5_gleichgewicht, s6_fazit)
+    for module in (
+        s1_frage,
+        s2_stufe1,
+        s3_stufe2,
+        s4_versuch,
+        s5_redox,
+        s6_gleichgewicht,
+        s7_fazit,
+    )
 ]
 
 

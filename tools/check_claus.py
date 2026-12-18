@@ -12,6 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import warnings  # noqa: E402
+
 import numpy as np  # noqa: E402
 from manim import *  # noqa: E402
 from manim.utils.family_ops import (  # noqa: E402
@@ -22,6 +24,7 @@ from manim.utils.family_ops import (  # noqa: E402
 from claus_prozess import SECTIONS  # noqa: E402
 from claus_video import timing  # noqa: E402
 
+warnings.simplefilter("ignore", DeprecationWarning)
 config.verbosity = "WARNING"
 LIMIT_X = config.frame_width / 2
 LIMIT_Y = config.frame_height / 2

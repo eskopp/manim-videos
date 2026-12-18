@@ -117,13 +117,14 @@ mit einem TypeError abbricht.
 
 ## Claus-Video (Entwicklungsstand, nur im Branch `todo`)
 
-Erklärvideo **Der Claus-Prozess, Schwefel aus Schwefelwasserstoff**, rund 4:34 Minuten, ein Chemievideo über die Reaktionen, 1920 x 1080, 60 FPS, ohne Ton. Ich spreche den Text später selbst ein. Es sind keine Bilder, Fotos oder Videos von außen enthalten, alles ist mit Manim gezeichnet.
+Erklärvideo **Der Claus-Prozess, Schwefel aus Schwefelwasserstoff**, rund 5:00 Minuten, ein Chemievideo über die Reaktionen, 1920 x 1080, 60 FPS, ohne Ton. Ich spreche den Text später selbst ein. Bis auf ein Foto des Versuchsaufbaus aus der Vorlesung ist alles mit Manim gezeichnet.
 
 | Datei | Inhalt |
 |---|---|
-| `claus_prozess.py` | Szene `ClausProzess`, setzt die sechs Abschnitte zusammen |
+| `claus_prozess.py` | Szene `ClausProzess`, setzt die sieben Abschnitte zusammen |
 | `claus_video/timing.py` | **Alle Zeiten an einem Ort**: Abschnittsenden und Einsatz jedes Absatzes. Überschreibbar mit `audio/claus_timing.json` |
-| `claus_video/s1_frage.py` bis `s6_fazit.py` | Die Abschnitte: Frage, Schritt 1 (Verbrennen), Schritt 2 (Komproportionierung), Oxidationszahlen, Gleichgewicht, Zusammenfassung |
+| `claus_video/s1_frage.py` bis `s7_fazit.py` | Die Abschnitte: Frage, Schritt 1 (Verbrennen), Schritt 2 (Komproportionierung), Versuch (Foto und Schema), Oxidationszahlen, Gleichgewicht, Zusammenfassung |
+| `claus_video/assets/versuch_claus.jpg` | Foto des Versuchsaufbaus aus der Vorlesung vom 2026-12-16 (Kopie aus eskopp/Skripte, ohne Personen) |
 | `claus_video/chem.py` | Reaktionsgleichungen als Zahlen, Moleküle mit echten Bindungswinkeln, S8-Ring |
 | `sprechtexte/claus_prozess.md` | Sprechtext mit Zeitmarken, Regieanweisungen getrennt, Quellen und Grenzen |
 | `tools/check_claus.py` | Prüfung ohne Rendern |

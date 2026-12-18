@@ -141,7 +141,7 @@ def separate(tl):
 def play(scene):
     tl = Timeline(scene, scene.time)
     clear_all(tl, run_time=0.6)
-    label = section_label("5 · Das Gleichgewicht")
+    label = section_label("6 · Das Gleichgewicht")
     tl.play(FadeIn(label), run_time=0.4)
     top, reactants, products, r_label, p_label, note = reversible(tl)
     tl.at(beat("gleichgewicht.verschieben"), "gleichgewicht.verschieben")

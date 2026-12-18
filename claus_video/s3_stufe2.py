@@ -116,31 +116,9 @@ def energy(tl):
     cool.move_to(at(1.8, 3.3))
     tl.play(FadeIn(cool), run_time=0.8)
     tl.play(FadeIn(same), run_time=1.0)
-
-
-def black_box(tl):
-    left = tex(r"2\,\mathrm{H_2S}+\mathrm{SO_2}", TEXT, 1.0).move_to(at(-4.5, 0.6))
-    right = tex(r"\tfrac{3}{8}\,\mathrm{S_8}+2\,\mathrm{H_2O}", TEXT, 1.0).move_to(at(4.5, 0.6))
-    box = RoundedRectangle(corner_radius=0.2, width=2.4, height=1.8, color=MUTED).move_to(
-        at(0, 0.6)
-    )
-    question = sans("?", 72, MUTED).move_to(box)
-    a1 = Arrow(at(-2.4, 0.6), at(-1.3, 0.6), buff=0, color=TEXT, stroke_width=4)
-    a2 = Arrow(at(1.3, 0.6), at(2.4, 0.6), buff=0, color=TEXT, stroke_width=4)
-    note = tag("Stöchiometrische Bilanz, kein Reaktionsmechanismus", NOTE, 28).move_to(at(0, -1.4))
-    why = sans("Wie die Moleküle am Katalysator reagieren, zeigt die Gleichung nicht.", 28)
-    why.move_to(at(0, -2.4))
-    tl.play(
-        FadeIn(left),
-        FadeIn(right),
-        Create(box),
-        FadeIn(question),
-        FadeIn(a1),
-        FadeIn(a2),
-        run_time=1.8,
-    )
-    tl.play(FadeIn(note), run_time=1.0)
-    tl.play(FadeIn(why), run_time=1.0)
+    tl.at(beat("stufe2.katalysator") + 12.0, "Bilanz")
+    mech = tag("Die Gleichung ist eine Bilanz, kein Reaktionsweg", NOTE, 22).move_to(at(0.4, -2.95))
+    tl.play(FadeIn(mech), run_time=0.8)
 
 
 def play(scene):
@@ -152,7 +130,4 @@ def play(scene):
     tl.at(beat("stufe2.katalysator"), "stufe2.katalysator")
     clear_all(tl, keep=(label,), run_time=0.8)
     energy(tl)
-    tl.at(beat("stufe2.mechanismus"), "stufe2.mechanismus")
-    clear_all(tl, keep=(label,), run_time=0.8)
-    black_box(tl)
     tl.at(section_end(NAME), "Ende stufe2")

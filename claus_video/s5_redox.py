@@ -172,7 +172,7 @@ def name(tl):
 def play(scene):
     tl = Timeline(scene, scene.time)
     clear_all(tl, run_time=0.6)
-    label = section_label("4 · Warum es funktioniert")
+    label = section_label("5 · Warum es funktioniert")
     tl.play(FadeIn(label), run_time=0.4)
     numbers(tl)
     tl.at(beat("redox.regel"), "redox.regel")

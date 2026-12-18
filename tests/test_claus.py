@@ -175,6 +175,30 @@ class NarrationTests(unittest.TestCase):
         self.assertEqual(text.count("_Regie:"), len(timing.BEATS))
 
 
+class PhotoTests(unittest.TestCase):
+    path = ROOT / "claus_video" / "assets" / "versuch_claus.jpg"
+
+    def test_photo_exists_and_has_no_metadata(self):
+        from PIL import Image
+
+        self.assertTrue(self.path.exists())
+        with Image.open(self.path) as image:
+            self.assertEqual(len(image.getexif()), 0)
+            self.assertLessEqual(image.width, 1500)
+
+    def test_marked_parts_lie_inside_the_photo(self):
+        from claus_video import s4_versuch
+
+        for number, (left, top, right, bottom, _) in s4_versuch.PARTS.items():
+            self.assertTrue(0 <= left < right <= 1 and 0 <= top < bottom <= 1, number)
+
+    def test_sections_are_the_seven_expected_ones(self):
+        self.assertEqual(
+            timing.SECTIONS,
+            ["frage", "stufe1", "stufe2", "versuch", "redox", "gleichgewicht", "fazit"],
+        )
+
+
 class ScriptTests(unittest.TestCase):
     def test_render_contract(self):
         script = (ROOT / "render_claus.sh").read_text()
